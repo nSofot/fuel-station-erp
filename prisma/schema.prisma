@@ -1,0 +1,1020 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum EmployeeStatus {
+  ACTIVE
+  INACTIVE
+  RESIGNED
+  TERMINATED
+}
+
+enum MediaType {
+  IMAGE
+  PDF
+  VIDEO
+}
+
+enum FuelStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum TankStatus {
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
+}
+
+enum PumpStatus {
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
+}
+
+enum NozzleStatus {
+  ACTIVE
+  INACTIVE
+  MAINTENANCE
+}
+
+enum ShiftStatus {
+  OPEN
+  CLOSED
+  APPROVED
+  CANCELLED
+}
+
+enum ReadingType {
+  OPENING
+  CLOSING
+}
+
+enum PaymentMethod {
+  CASH
+  CREDIT
+  CARD
+  BANK_TRANSFER
+  BANK_DEPOSIT
+  CHEQUE
+  OTHER
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+  DEPOSIT
+  WITHDRAWAL
+  TRANSFER_IN
+  TRANSFER_OUT
+  ADJUSTMENT
+}
+
+enum StockMovementType {
+  PURCHASE
+  SALE
+  ADJUSTMENT_IN
+  ADJUSTMENT_OUT
+  TANK_TRANSFER_IN
+  TANK_TRANSFER_OUT
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CANCELLED
+}
+
+enum PurchaseStatus {
+  DRAFT
+  ORDERED
+  PARTIALLY_RECEIVED
+  RECEIVED
+  CANCELLED
+}
+
+enum DeliveryStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum PayrollStatus {
+  DRAFT
+  APPROVED
+  PAID
+}
+
+enum ReceiptType {
+  CUSTOMER_PAYMENT
+  GENERAL_RECEIPT
+  OTHER
+}
+
+enum PayementType {
+  SALARY
+  EXPENSE
+  SUPPLIER_PAYMENT
+  CUSTOMER_PAYMENT
+  GENERAL_PAYMENT
+}
+
+enum FinancialAccountType {
+  CASH
+  BANK
+}
+
+enum NotificationType {
+  LOW_STOCK
+  STOCK_VARIANCE
+  FUEL_DELIVERY
+  SHIFT_CLOSURE
+  COLLECTION_DIFFERENCE
+  CREDIT_LIMIT
+  OVERDUE_PAYMENT
+  EXPENSE_APPROVAL
+  SALARY_PAYMENT
+  BANK_RECONCILIATION
+  SYSTEM
+}
+
+// ==========================================
+// USER AND ACCESS MANAGEMENT
+// ==========================================
+
+
+model User {
+  id           String     @id @default(uuid())
+  name         String
+  username     String     @unique
+  email        String?    @unique
+  passwordHash String
+  phone        String?    @unique
+  status       UserStatus @default(ACTIVE)
+  profileImage String?
+
+  // Last login tracking
+  lastLogin    DateTime?
+
+  // Assigned roles
+  roles UserRole[] @relation("UserRoles")
+
+  // Direct user privileges
+  privileges UserPrivilege[] @relation("UserPrivileges")
+
+  employee Employee?
+
+  shiftsCreated  Shift[] @relation("ShiftCreatedBy")
+  shiftsApproved Shift[] @relation("ShiftApprovedBy")
+
+  purchasesCreated  PurchaseOrder[] @relation("PurchaseCreatedBy")
+  deliveriesCreated FuelDelivery[]  @relation("DeliveryCreatedBy")
+
+  salesCreated    FuelSale[] @relation("SaleCreatedBy")
+  expensesCreated Expense[]  @relation("ExpenseCreatedBy")
+
+  auditLogs     AuditLog[]
+  notifications Notification[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+}
+
+model UserRole {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  description String?
+
+  // Users assigned to this role
+  users User[] @relation("UserRoles")
+
+  // Privileges assigned to this role
+  privileges UserPrivilege[] @relation("RolePrivileges")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model UserPrivilege {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  module      String
+  description String?
+
+  // Roles containing this privilege
+  roles UserRole[] @relation("RolePrivileges")
+
+  // Users having this privilege directly
+  users User[] @relation("UserPrivileges")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([module])
+}
+
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  action      String
+  module      String
+  recordId    String?
+  description String?
+  oldValue    Json?
+  newValue    Json?
+  ipAddress   String?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([module, recordId])
+}
+
+// ==========================================
+// EMPLOYEE MANAGEMENT
+// ==========================================
+
+model Employee {
+  id             String         @id @default(uuid())
+  employeeNumber String         @unique
+  fullName       String
+  nicNumber      String?        @unique
+  phone          String?        @unique
+  address        String?
+  email          String?
+  jobPosition    String
+  joiningDate    DateTime       @db.Date
+  status         EmployeeStatus @default(ACTIVE)
+
+  emergencyContactName  String?
+  emergencyContactPhone String?
+
+  basicSalary Decimal @default(0) @db.Decimal(14, 2)
+  bankName    String?
+  bankBranch  String?
+  bankAccount String?
+
+  userId String? @unique
+  user   User?   @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  shiftAssignments ShiftAssignment[]
+  payrollItems     PayrollItem[]
+  salaryAdvances   SalaryAdvance[]
+  salaryPayments   SalaryPayment[]
+  pumpMaintenances PumpMaintenance[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([fullName])
+  @@index([status])
+}
+
+// ==========================================
+// FUEL PRODUCT MANAGEMENT
+// ==========================================
+
+model FuelProduct {
+  id          String     @id @default(uuid())
+  code        String     @unique
+  name        String
+  description String?
+  status      FuelStatus @default(ACTIVE)
+
+  currentSellingPrice Decimal @db.Decimal(12, 3)
+  currentPurchasePrice Decimal? @db.Decimal(12, 3)
+
+  tanks          StorageTank[]
+  nozzles        Nozzle[]
+  prices         FuelPrice[]
+  purchaseItems  PurchaseOrderItem[]
+  deliveryItems  DeliveryItem[]
+  stockMovements StockMovement[]
+  sales          FuelSale[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FuelPrice {
+  id             String   @id @default(uuid())
+  fuelProductId  String
+  sellingPrice   Decimal  @db.Decimal(12, 3)
+  purchasePrice  Decimal? @db.Decimal(12, 3)
+  effectiveFrom  DateTime
+  effectiveTo    DateTime?
+
+  fuelProduct FuelProduct @relation(fields: [fuelProductId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([fuelProductId, effectiveFrom])
+}
+
+// ==========================================
+// STORAGE TANK MANAGEMENT
+// ==========================================
+
+model StorageTank {
+  id             String     @id @default(uuid())
+  tankNumber     String     @unique
+  name           String?
+  fuelProductId  String
+  capacity       Decimal    @db.Decimal(14, 3)
+  currentStock   Decimal    @default(0) @db.Decimal(14, 3)
+  minimumStock   Decimal    @default(0) @db.Decimal(14, 3)
+  status         TankStatus @default(ACTIVE)
+
+  fuelProduct FuelProduct @relation(fields: [fuelProductId], references: [id])
+
+  nozzles        Nozzle[]
+  deliveryItems  DeliveryItem[]
+  stockMovements StockMovement[]
+  measurements   StockMeasurement[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([fuelProductId])
+}
+
+model StockMovement {
+  id            String            @id @default(uuid())
+  tankId        String
+  fuelProductId String
+  movementType  StockMovementType
+  quantity      Decimal           @db.Decimal(14, 3)
+  balanceBefore Decimal           @db.Decimal(14, 3)
+  balanceAfter  Decimal           @db.Decimal(14, 3)
+  reference     String?
+  description   String?
+  reason        String?
+  movementDate  DateTime          @default(now())
+
+  tank        StorageTank @relation(fields: [tankId], references: [id])
+  fuelProduct FuelProduct @relation(fields: [fuelProductId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([tankId, movementDate])
+  @@index([fuelProductId, movementDate])
+}
+
+model StockMeasurement {
+  id                String   @id @default(uuid())
+  tankId            String
+  measuredStock     Decimal  @db.Decimal(14, 3)
+  systemStock       Decimal  @db.Decimal(14, 3)
+  difference        Decimal  @db.Decimal(14, 3)
+  dipMeasurement    Decimal? @db.Decimal(14, 3)
+  measuredAt        DateTime @default(now())
+  notes             String?
+
+  tank StorageTank @relation(fields: [tankId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([tankId, measuredAt])
+}
+
+// ==========================================
+// SUPPLIER MANAGEMENT
+// ==========================================
+
+model Supplier {
+  id            String  @id @default(uuid())
+  supplierCode  String  @unique
+  name          String
+  contactPerson String?
+  phone         String?
+  email         String?
+  address       String?
+  isPrimary     Boolean @default(false)
+  isActive      Boolean @default(true)
+
+  purchaseOrders PurchaseOrder[]
+  deliveries     FuelDelivery[]
+  payments       SupplierPayment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ==========================================
+// CPC PURCHASE MANAGEMENT
+// ==========================================
+
+model PurchaseOrder {
+  id             String         @id @default(uuid())
+  orderNumber    String         @unique
+  supplierId     String
+  orderDate      DateTime       @db.Date
+  expectedDate   DateTime?      @db.Date
+  status         PurchaseStatus @default(DRAFT)
+  totalAmount    Decimal        @default(0) @db.Decimal(14, 2)
+  notes          String?
+
+  createdById String?
+  createdBy   User? @relation("PurchaseCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  supplier Supplier            @relation(fields: [supplierId], references: [id])
+  items    PurchaseOrderItem[]
+  deliveries FuelDelivery[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([supplierId, orderDate])
+}
+
+model PurchaseOrderItem {
+  id             String  @id @default(uuid())
+  purchaseOrderId String
+  fuelProductId  String
+  quantity       Decimal @db.Decimal(14, 3)
+  unitPrice      Decimal @db.Decimal(12, 3)
+  totalAmount    Decimal @db.Decimal(14, 2)
+
+  purchaseOrder PurchaseOrder @relation(fields: [purchaseOrderId], references: [id], onDelete: Cascade)
+  fuelProduct   FuelProduct   @relation(fields: [fuelProductId], references: [id])
+
+}
+
+model FuelDelivery {
+  id              String         @id @default(uuid())
+  deliveryNumber  String         @unique
+  supplierId      String
+  purchaseOrderId String?
+  invoiceNumber   String?
+  deliveryDate    DateTime
+  bowserNumber    String?
+  vehicleNumber   String?
+  referenceNumber String?
+  invoiceAmount   Decimal        @db.Decimal(14, 2)
+  taxes           Decimal        @default(0) @db.Decimal(14, 2)
+  otherCharges    Decimal        @default(0) @db.Decimal(14, 2)
+  status          DeliveryStatus @default(PENDING)
+  verificationNotes String?
+  documentUrl     String?
+
+  createdById String?
+  createdBy   User? @relation("DeliveryCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  supplier      Supplier       @relation(fields: [supplierId], references: [id])
+  purchaseOrder PurchaseOrder? @relation(fields: [purchaseOrderId], references: [id], onDelete: SetNull)
+  items         DeliveryItem[]
+  payments      SupplierPayment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([supplierId, deliveryDate])
+}
+
+model DeliveryItem {
+  id             String  @id @default(uuid())
+  deliveryId     String
+  fuelProductId  String
+  tankId         String
+  documentQuantity Decimal @db.Decimal(14, 3)
+  receivedQuantity Decimal @db.Decimal(14, 3)
+  purchasePrice   Decimal @db.Decimal(12, 3)
+  totalAmount     Decimal @db.Decimal(14, 2)
+  difference      Decimal @db.Decimal(14, 3)
+  notes           String?
+
+  delivery    FuelDelivery @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+  fuelProduct FuelProduct  @relation(fields: [fuelProductId], references: [id])
+  tank        StorageTank  @relation(fields: [tankId], references: [id])
+
+  @@index([tankId])
+}
+
+model SupplierPayment {
+  id            String        @id @default(uuid())
+  supplierId    String
+  deliveryId    String?
+  paymentNumber String        @unique
+  amount        Decimal       @db.Decimal(14, 2)
+  paymentMethod PaymentMethod
+  paymentDate   DateTime      @default(now())
+  reference     String?
+  status        PaymentStatus @default(COMPLETED)
+  notes         String?
+
+  supplier Supplier      @relation(fields: [supplierId], references: [id])
+  delivery FuelDelivery? @relation(fields: [deliveryId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([supplierId, paymentDate])
+}
+
+// ==========================================
+// PUMP AND NOZZLE MANAGEMENT
+// ==========================================
+
+model Pump {
+  id           String     @id @default(uuid())
+  pumpNumber   String     @unique
+  location     String?
+  status       PumpStatus @default(ACTIVE)
+  description  String?
+
+  nozzles      Nozzle[]
+  maintenances PumpMaintenance[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Nozzle {
+  id             String       @id @default(uuid())
+  pumpId         String
+  nozzleNumber   String
+  fuelProductId  String
+  tankId         String
+  status         NozzleStatus @default(ACTIVE)
+
+  pump        Pump        @relation(fields: [pumpId], references: [id])
+  fuelProduct FuelProduct @relation(fields: [fuelProductId], references: [id])
+  tank        StorageTank @relation(fields: [tankId], references: [id])
+
+  meterReadings MeterReading[]
+  sales         FuelSale[]
+  assignments   ShiftAssignment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([pumpId, nozzleNumber])
+  @@index([fuelProductId])
+}
+
+model PumpMaintenance {
+  id             String   @id @default(uuid())
+  pumpId         String
+  employeeId     String?
+  maintenanceDate DateTime
+  description    String
+  serviceProvider String?
+  repairCost     Decimal  @default(0) @db.Decimal(14, 2)
+  nextMaintenanceDate DateTime?
+  downtimeHours  Decimal? @db.Decimal(8, 2)
+
+  pump     Pump      @relation(fields: [pumpId], references: [id])
+  employee Employee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([pumpId, maintenanceDate])
+}
+
+// ==========================================
+// SHIFT MANAGEMENT
+// ==========================================
+
+model Shift {
+  id          String      @id @default(uuid())
+  shiftNumber String      @unique
+  shiftName   String?
+  startTime   DateTime
+  endTime     DateTime?
+  status      ShiftStatus @default(OPEN)
+  notes       String?
+
+  createdById String?
+  createdBy   User? @relation("ShiftCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  approvedById String?
+  approvedBy   User? @relation("ShiftApprovedBy", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  approvedAt DateTime?
+
+  assignments ShiftAssignment[]
+  readings    MeterReading[]
+  sales       FuelSale[]
+  collections ShiftCollection[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([startTime, status])
+}
+
+model ShiftAssignment {
+  id         String @id @default(uuid())
+  shiftId    String
+  employeeId String
+  nozzleId   String
+
+  shift    Shift    @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  employee Employee @relation(fields: [employeeId], references: [id])
+  nozzle   Nozzle   @relation(fields: [nozzleId], references: [id])
+
+  @@unique([shiftId, employeeId, nozzleId])
+  @@index([employeeId])
+}
+
+model MeterReading {
+  id          String      @id @default(uuid())
+  shiftId     String
+  nozzleId    String
+  readingType ReadingType
+  reading     Decimal     @db.Decimal(16, 3)
+  recordedAt  DateTime    @default(now())
+  notes       String?
+
+  shift  Shift  @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+  nozzle Nozzle @relation(fields: [nozzleId], references: [id])
+
+  @@unique([shiftId, nozzleId, readingType])
+  @@index([nozzleId, recordedAt])
+}
+
+model ShiftCollection {
+  id             String        @id @default(uuid())
+  shiftId        String
+  paymentMethod  PaymentMethod
+  expectedAmount Decimal       @db.Decimal(14, 2)
+  actualAmount   Decimal       @db.Decimal(14, 2)
+  difference     Decimal       @db.Decimal(14, 2)
+  handedOverBy   String?
+  receivedBy     String?
+  notes          String?
+
+  shift Shift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([shiftId])
+}
+
+// ==========================================
+// DAILY FUEL SALES
+// ==========================================
+
+model FuelSale {
+  id            String   @id @default(uuid())
+  invoiceNumber String   @unique
+  saleDate      DateTime @default(now())
+
+  shiftId       String
+  nozzleId      String
+  fuelProductId String
+  customerId    String?
+
+  employeeId    String?
+  createdById   String?
+
+  quantity      Decimal @db.Decimal(14, 3)
+  meterOpening  Decimal @db.Decimal(16, 3)
+  meterClosing  Decimal @db.Decimal(16, 3)
+
+  sellingPrice  Decimal @db.Decimal(12, 3)
+  totalAmount   Decimal @db.Decimal(14, 2)
+
+  notes         String?
+
+  shift       Shift       @relation(fields: [shiftId], references: [id])
+  nozzle      Nozzle      @relation(fields: [nozzleId], references: [id])
+  fuelProduct FuelProduct @relation(fields: [fuelProductId], references: [id])
+  customer    Customer?   @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  createdBy User? @relation("SaleCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  payments SalePayment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([saleDate])
+  @@index([shiftId])
+  @@index([fuelProductId, saleDate])
+  @@index([nozzleId, saleDate])
+}
+
+model SalePayment {
+  id            String        @id @default(uuid())
+  saleId        String
+  paymentMethod PaymentMethod
+  amount        Decimal       @db.Decimal(14, 2)
+  reference     String?
+  status        PaymentStatus @default(COMPLETED)
+
+  sale FuelSale @relation(fields: [saleId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([saleId])
+}
+
+// ==========================================
+// CREDIT CUSTOMER MANAGEMENT
+// ==========================================
+
+model Customer {
+  id            String  @id @default(uuid())
+  customerNumber String @unique
+  name          String
+  businessName  String?
+  nicNumber     String?
+  phone         String
+  email         String?
+  address       String?
+  creditLimit   Decimal @default(0) @db.Decimal(14, 2)
+  openingBalance Decimal @default(0) @db.Decimal(14, 2)
+  isActive      Boolean @default(true)
+  allowCredit   Boolean @default(true)
+
+  sales       FuelSale[]
+  payments    CustomerPayment[]
+  receipts    Receipt[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([name])
+  @@index([phone])
+}
+
+model CustomerPayment {
+  id            String        @id @default(uuid())
+  customerId    String
+  paymentNumber String        @unique
+  amount        Decimal       @db.Decimal(14, 2)
+  paymentMethod PaymentMethod
+  paymentDate   DateTime      @default(now())
+  reference     String?
+  status        PaymentStatus @default(COMPLETED)
+  notes         String?
+
+  customer Customer @relation(fields: [customerId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([customerId, paymentDate])
+}
+
+// ==========================================
+// RECEIPT MANAGEMENT
+// ==========================================
+
+model Receipt {
+  id          String      @id @default(uuid())
+  receiptNumber String    @unique
+  receiptType ReceiptType
+  customerId  String?
+  paymentId   String?
+  amount      Decimal     @db.Decimal(14, 2)
+  description String?
+  paymentMethod PaymentMethod
+  reference   String?
+  receivedBy  String?
+  receiptDate DateTime    @default(now())
+
+  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+
+  @@index([receiptDate])
+}
+
+// ==========================================
+// PAYROLL MANAGEMENT
+// ==========================================
+
+model PayrollPeriod {
+  id          String        @id @default(uuid())
+  periodMonth Int
+  periodYear  Int
+  startDate   DateTime      @db.Date
+  endDate     DateTime      @db.Date
+  status      PayrollStatus @default(DRAFT)
+  totalAmount Decimal       @default(0) @db.Decimal(14, 2)
+
+  items PayrollItem[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([periodMonth, periodYear])
+}
+
+model PayrollItem {
+  id             String  @id @default(uuid())
+  payrollPeriodId String
+  employeeId     String
+
+  basicSalary    Decimal @db.Decimal(14, 2)
+  allowances     Decimal @default(0) @db.Decimal(14, 2)
+  overtime       Decimal @default(0) @db.Decimal(14, 2)
+  bonus          Decimal @default(0) @db.Decimal(14, 2)
+  epfEmployee    Decimal @default(0) @db.Decimal(14, 2)
+  otherDeductions Decimal @default(0) @db.Decimal(14, 2)
+  netSalary      Decimal @db.Decimal(14, 2)
+
+  payrollPeriod PayrollPeriod @relation(fields: [payrollPeriodId], references: [id], onDelete: Cascade)
+  employee      Employee      @relation(fields: [employeeId], references: [id])
+
+  payments SalaryPayment[]
+
+  @@unique([payrollPeriodId, employeeId])
+}
+
+model SalaryAdvance {
+  id          String        @id @default(uuid())
+  employeeId  String
+  amount      Decimal       @db.Decimal(14, 2)
+  advanceDate DateTime      @default(now())
+  description String?
+  status      PaymentStatus @default(COMPLETED)
+
+  employee Employee @relation(fields: [employeeId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model SalaryPayment {
+  id            String        @id @default(uuid())
+  employeeId    String
+  payrollItemId String?
+  paymentNumber String        @unique
+  amount        Decimal       @db.Decimal(14, 2)
+  paymentMethod PaymentMethod
+  paymentDate   DateTime      @default(now())
+  reference     String?
+
+  employee    Employee    @relation(fields: [employeeId], references: [id])
+  payrollItem PayrollItem? @relation(fields: [payrollItemId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+}
+
+// ==========================================
+// EXPENSE MANAGEMENT
+// ==========================================
+
+model ExpenseCategory {
+  id          String  @id @default(uuid())
+  name        String  @unique
+  description String?
+  isActive    Boolean @default(true)
+
+  expenses Expense[]
+}
+
+model Expense {
+  id            String         @id @default(uuid())
+  expenseNumber String         @unique
+  categoryId    String
+  description   String
+  amount        Decimal        @db.Decimal(14, 2)
+  expenseDate   DateTime       @default(now())
+  paymentMethod PaymentMethod
+  supplierName  String?
+  recipientName String?
+  documentUrl   String?
+  status        ApprovalStatus @default(PENDING)
+  notes         String?
+
+  createdById String?
+  createdBy   User? @relation("ExpenseCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+
+  category ExpenseCategory @relation(fields: [categoryId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([expenseDate])
+  @@index([categoryId])
+  @@index([status])
+}
+
+// ==========================================
+// CASH AND BANK MANAGEMENT
+// ==========================================
+
+model FinancialAccount {
+  id            String              @id @default(uuid())
+  accountName   String
+  accountType   FinancialAccountType
+  bankName      String?
+  branchName    String?
+  accountNumber String?
+  openingBalance Decimal             @default(0) @db.Decimal(14, 2)
+  currentBalance Decimal             @default(0) @db.Decimal(14, 2)
+  isActive      Boolean              @default(true)
+
+  transactions FinancialTransaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([accountType])
+}
+
+model FinancialTransaction {
+  id              String          @id @default(uuid())
+  transactionNumber String        @unique
+  accountId       String
+  transactionType TransactionType
+  amount          Decimal         @db.Decimal(14, 2)
+  transactionDate DateTime        @default(now())
+  description     String?
+  reference       String?
+  category        String?
+  isReconciled    Boolean         @default(false)
+  statementDate   DateTime?
+
+  account FinancialAccount @relation(fields: [accountId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([accountId, transactionDate])
+  @@index([transactionType])
+}
+
+// ==========================================
+// GENERAL RECEIPTS AND PAYMENTS
+// ==========================================
+
+model GeneralTransaction {
+  id              String          @id @default(uuid())
+  transactionNumber String        @unique
+  transactionType TransactionType
+  description     String
+  amount          Decimal         @db.Decimal(14, 2)
+  transactionDate DateTime        @default(now())
+  paymentMethod   PaymentMethod
+  reference       String?
+  partyName       String?
+  documentUrl     String?
+  notes           String?
+
+  createdAt DateTime @default(now())
+
+  @@index([transactionDate, transactionType])
+}
+
+// ==========================================
+// NOTIFICATIONS
+// ==========================================
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String?
+  title     String
+  message   String
+  type      NotificationType
+  isRead    Boolean          @default(false)
+  readAt    DateTime?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+  @@index([createdAt])
+}
+
+// ==========================================
+// SYSTEM SETTINGS
+// ==========================================
+
+model SystemSetting {
+  id          String   @id @default(uuid())
+  key         String   @unique
+  value       String
+  description String?
+
+  updatedAt DateTime @updatedAt
+}
