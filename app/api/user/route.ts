@@ -9,74 +9,113 @@ import getPaginationInfo from "@/utils/pageInfoRetrieval";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@/app/generated/prisma/client";
 
+// GET request to fetch users with paginationnpm fund
 
-// GET request to fetch users with pagination
+
 export async function GET(request: NextRequest) {
-  const havePrivilege = await isPrivileged(request, "users:read");
+console.log("GET Users Request:", request);
+  try {
+    // 1. Check privilege using the name defined by the permission seed.
+    const havePrivilege = await isPrivileged(request, "users:view");
+    if (!havePrivilege) {
+      return NextResponse.json(
+        {
+          message: "You do not have the privilege to view users",
+        },
+        { status: 403 },
+      );
+    }
 
-  if (!havePrivilege) {
+    // 2. Get pagination information
+    const params = getPaginationInfo(request);
+
+    // 3. Define common filter
+    const where = {
+      isDeleted: false,
+    };
+
+    // 4. Count only non-deleted users
+    const userCount = await prisma.user.count({
+      where: where,
+    });
+
+    // 5. Calculate total pages
+    const totalPages = Math.ceil(userCount / params.pageSize);
+
+    // 6. Validate page number
+    if (params.pageNumber > totalPages && totalPages > 0) {
+      return NextResponse.json(
+        {
+          message: "Page number exceeds total pages",
+          totalPages: totalPages,
+        },
+        {
+          status: 400,
+        },
+      );
+    }
+
+    // 7. Retrieve non-deleted users
+    const users = await prisma.user.findMany({
+      where: where,
+
+      skip: (params.pageNumber - 1) * params.pageSize,
+      take: params.pageSize,
+
+      select: {
+        id: true,
+        email: true,
+        phone: true,
+        name: true,
+        username: true,
+        roles: true,
+        status: true,
+        createdAt: true,
+        updatedAt: true,
+        lastLogin: true,
+        privileges: true,
+      },
+
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
+
+    // 8. Return response
     return NextResponse.json(
       {
-        message: "You do not have the privilege to view users",
+        message: "Users fetched successfully",
+        data: users,
+        pagination: {
+          pageNumber: params.pageNumber,
+          pageSize: params.pageSize,
+          totalPages: totalPages,
+          totalCount: userCount,
+        },
       },
       {
-        status: 403,
+        status: 200,
+      },
+    );
+  } catch (error) {
+    console.error("GET Users Error:", error);
+
+    return NextResponse.json(
+      {
+        message: "Internal server error",
+      },
+      {
+        status: 500,
       },
     );
   }
-
-  const params = getPaginationInfo(request);
-
-  const userCount = await prisma.user.count(); //999
-
-  const totalPages = Math.ceil(userCount / params.pageSize);
-
-  if (params.pageNumber > totalPages) {
-    return NextResponse.json(
-      {
-        message: "Page number exceeds total pages",
-        totalPages: totalPages,
-      },
-      {
-        status: 400,
-      },
-    );
-  }
-
-  const users = await prisma.user.findMany({
-    skip: (params.pageNumber - 1) * params.pageSize,
-    take: params.pageSize,
-    select: {
-      id: true,
-      email: true,
-      phone: true,
-      name: true,
-      username: true,
-      passwordHash: false,
-      roles: true,
-      status: true,
-      createdAt: true,
-      lastLogin: true,
-      privileges: true,
-    },
-  });
-
-  return NextResponse.json({
-    message: "Users fetched successfully",
-    data: users,
-    pagination: {
-      pageNumber: params.pageNumber,
-      pageSize: params.pageSize,
-      totalPages: totalPages,
-      totalCount: userCount,
-    },
-  });
 }
 
 // Create a new user
 export async function POST(request: NextRequest) {
-
-  const havePrivilege = await isPrivileged(request, "users:read");
+  const havePrivilege =
+    (await isPrivileged(request, "users:add")) ||
+    (await isPrivileged(request, "superadmin:access"));
 
   if (!havePrivilege) {
     return NextResponse.json(
@@ -88,7 +127,7 @@ export async function POST(request: NextRequest) {
       },
     );
   }
-    
+
   try {
     // Get request body
     const body = await request.json();
@@ -214,7 +253,6 @@ export async function POST(request: NextRequest) {
 }
 
 // Update user information
-
 export async function PUT(request: NextRequest) {
   try {
     // 1. Get user ID
@@ -223,7 +261,7 @@ export async function PUT(request: NextRequest) {
     if (!id) {
       return NextResponse.json(
         { message: "User ID is required" },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -233,35 +271,35 @@ export async function PUT(request: NextRequest) {
     if (!requestedUser) {
       return NextResponse.json(
         { message: "You are not logged in" },
-        { status: 401 }
+        { status: 401 },
       );
     }
 
     // 3. Check admin privilege
-    const havePrivilege = await isPrivileged(
-      request,
-      "users:edit"
-    );
+    const havePrivilege = await isPrivileged(request, "users:edit");
 
     // 4. Prevent normal users from editing other users
     if (requestedUser.id !== id && !havePrivilege) {
       return NextResponse.json(
         {
-          message: "You do not have permission to edit this user"
+          message: "You do not have permission to edit this user",
         },
-        { status: 403 }
+        { status: 403 },
       );
     }
 
-    // 5. Check whether target user exists
-    const user = await prisma.user.findUnique({
-      where: { id }
+    // 5. Check whether target user exists and is not deleted
+    const user = await prisma.user.findFirst({
+      where: {
+        id: id,
+        isDeleted: false,
+      },
     });
 
     if (!user) {
       return NextResponse.json(
-        { message: "User not found" },
-        { status: 404 }
+        { message: "User not found or has been deleted" },
+        { status: 404 },
       );
     }
 
@@ -274,25 +312,20 @@ export async function PUT(request: NextRequest) {
 
     // 7. Check duplicate username, email and phone
     const duplicateConditions = [
-      ...(parsedBody.username
-        ? [{ username: parsedBody.username }]
-        : []),
+      ...(parsedBody.username ? [{ username: parsedBody.username }] : []),
 
-      ...(parsedBody.email
-        ? [{ email: parsedBody.email }]
-        : []),
+      ...(parsedBody.email ? [{ email: parsedBody.email }] : []),
 
-      ...(parsedBody.phone
-        ? [{ phone: parsedBody.phone }]
-        : [])
+      ...(parsedBody.phone ? [{ phone: parsedBody.phone }] : []),
     ];
 
     if (duplicateConditions.length > 0) {
       const existingUser = await prisma.user.findFirst({
         where: {
           id: { not: id },
-          OR: duplicateConditions
-        }
+          isDeleted: false,
+          OR: duplicateConditions,
+        },
       });
 
       if (existingUser) {
@@ -302,27 +335,21 @@ export async function PUT(request: NextRequest) {
         ) {
           return NextResponse.json(
             { message: "Username already exists" },
-            { status: 409 }
+            { status: 409 },
           );
         }
 
-        if (
-          parsedBody.email &&
-          existingUser.email === parsedBody.email
-        ) {
+        if (parsedBody.email && existingUser.email === parsedBody.email) {
           return NextResponse.json(
             { message: "Email already exists" },
-            { status: 409 }
+            { status: 409 },
           );
         }
 
-        if (
-          parsedBody.phone &&
-          existingUser.phone === parsedBody.phone
-        ) {
+        if (parsedBody.phone && existingUser.phone === parsedBody.phone) {
           return NextResponse.json(
             { message: "Phone number already exists" },
-            { status: 409 }
+            { status: 409 },
           );
         }
       }
@@ -331,29 +358,28 @@ export async function PUT(request: NextRequest) {
     // 8. Prepare personal information updates
     const updateData: Prisma.UserUpdateInput = {
       ...(parsedBody.name !== undefined && {
-        name: parsedBody.name
+        name: parsedBody.name,
       }),
 
       ...(parsedBody.username !== undefined && {
-        username: parsedBody.username
+        username: parsedBody.username,
       }),
 
       ...(parsedBody.email !== undefined && {
-        email: parsedBody.email || null
+        email: parsedBody.email || null,
       }),
 
       ...(parsedBody.phone !== undefined && {
-        phone: parsedBody.phone || null
+        phone: parsedBody.phone || null,
       }),
 
       ...(parsedBody.profileImage !== undefined && {
-        profileImage: parsedBody.profileImage || null
-      })
+        profileImage: parsedBody.profileImage || null,
+      }),
     };
 
     // 9. Admin-only updates
     if (havePrivilege) {
-
       // Update account status
       if (parsedBody.status !== undefined) {
         updateData.status = parsedBody.status;
@@ -363,8 +389,8 @@ export async function PUT(request: NextRequest) {
       if (parsedBody.roles !== undefined) {
         updateData.roles = {
           set: parsedBody.roles.map((roleId) => ({
-            id: roleId
-          }))
+            id: roleId,
+          })),
         };
       }
 
@@ -372,16 +398,34 @@ export async function PUT(request: NextRequest) {
       if (parsedBody.privileges !== undefined) {
         updateData.privileges = {
           set: parsedBody.privileges.map((privilegeId) => ({
-            id: privilegeId
-          }))
+            id: privilegeId,
+          })),
         };
       }
     }
 
-    // 10. Update user in database
-    const updatedUser = await prisma.user.update({
-      where: { id },
+    // 10. Update only non-deleted users
+    const updateResult = await prisma.user.updateMany({
+      where: {
+        id: id,
+        isDeleted: false,
+      },
       data: updateData,
+    });
+
+    // 11. Check whether update was successful
+    if (updateResult.count === 0) {
+      return NextResponse.json(
+        { message: "User not found or has been deleted" },
+        { status: 404 },
+      );
+    }
+
+    // 12. Retrieve updated user
+    const updatedUser = await prisma.user.findUnique({
+      where: {
+        id: id,
+      },
       select: {
         id: true,
         name: true,
@@ -393,29 +437,27 @@ export async function PUT(request: NextRequest) {
         roles: true,
         privileges: true,
         createdAt: true,
-        updatedAt: true
-      }
+        updatedAt: true,
+      },
     });
 
-    // 11. Return updated user
+    // 13. Return updated user
     return NextResponse.json(
       {
         message: "User updated successfully",
-        data: updatedUser
+        data: updatedUser,
       },
-      { status: 200 }
+      { status: 200 },
     );
-
   } catch (error) {
-
     // Zod validation errors
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         {
           message: error.issues[0]?.message ?? "Invalid input",
-          errors: error.issues
+          errors: error.issues,
         },
-        { status: 400 }
+        { status: 400 },
       );
     }
 
@@ -427,22 +469,22 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json(
         {
           message: "Username, email or phone number already exists",
-          field: error.meta?.target
+          field: error.meta?.target,
         },
-        { status: 409 }
+        { status: 409 },
       );
     }
 
-    // Missing user, role or privilege
+    // Missing related records
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2025"
     ) {
       return NextResponse.json(
         {
-          message: "User, role or privilege record not found"
+          message: "User, role or privilege record not found",
         },
-        { status: 404 }
+        { status: 404 },
       );
     }
 
@@ -450,7 +492,140 @@ export async function PUT(request: NextRequest) {
 
     return NextResponse.json(
       { message: "Internal server error" },
-      { status: 500 }
+      { status: 500 },
+    );
+  }
+}
+
+// DELETE user
+export async function DELETE(request: NextRequest) {
+  try {
+    // 1. Check authentication
+    const requestedUser = await getUser(request);
+
+    if (requestedUser == null) {
+      return NextResponse.json(
+        {
+          message: "You are not logged in",
+        },
+        {
+          status: 401,
+        },
+      );
+    }
+
+    // 2. Check delete privilege
+    const havePrivilege = await isPrivileged(request, "users:delete");
+
+    if (!havePrivilege) {
+      return NextResponse.json(
+        {
+          message: "You do not have the privilege to delete users",
+        },
+        {
+          status: 403,
+        },
+      );
+    }
+
+    // 3. Get user ID from query parameters
+    const id = request.nextUrl.searchParams.get("id");
+
+    if (!id) {
+      return NextResponse.json(
+        {
+          message: "User ID is required",
+        },
+        {
+          status: 400,
+        },
+      );
+    }
+
+    // 4. Prevent users from deleting their own accounts
+    if (requestedUser.id === id) {
+      return NextResponse.json(
+        {
+          message: "You cannot delete your own account",
+        },
+        {
+          status: 403,
+        },
+      );
+    }
+
+    // 5. Find user
+    const user = await prisma.user.findUnique({
+      where: {
+        id: id,
+      },
+      select: {
+        id: true,
+        name: true,
+        username: true,
+        isDeleted: true,
+      },
+    });
+
+    // 6. Check whether user exists
+    if (user == null) {
+      return NextResponse.json(
+        {
+          message: "User not found",
+        },
+        {
+          status: 404,
+        },
+      );
+    }
+
+    // 7. Check whether user is already deleted
+    if (user.isDeleted) {
+      return NextResponse.json(
+        {
+          message: "User has already been deleted",
+        },
+        {
+          status: 409,
+        },
+      );
+    }
+
+    // 8. Perform soft delete
+    await prisma.user.update({
+      where: {
+        id: id,
+      },
+      data: {
+        isDeleted: true,
+      },
+    });
+
+    // 9. Return success response
+    return NextResponse.json(
+      {
+        message: "User deleted successfully",
+        data: {
+          id: user.id,
+          name: user.name,
+          username: user.username,
+          isDeleted: true,
+        },
+      },
+      {
+        status: 200,
+      },
+    );
+  } catch (error) {
+    // console.error("DELETE User Error:", error);
+
+    return NextResponse.json(
+      {
+        message: "Internal server error",
+      },
+      {
+        status: 500,
+      },
     );
   }
 }

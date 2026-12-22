@@ -463,10 +463,6 @@ export type SupplierScalarRelationFilter = {
   isNot?: Prisma.SupplierWhereInput
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type SupplierCreateNestedOneWithoutPurchaseOrdersInput = {
   create?: Prisma.XOR<Prisma.SupplierCreateWithoutPurchaseOrdersInput, Prisma.SupplierUncheckedCreateWithoutPurchaseOrdersInput>
   connectOrCreate?: Prisma.SupplierCreateOrConnectWithoutPurchaseOrdersInput

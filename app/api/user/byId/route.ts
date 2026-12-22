@@ -35,7 +35,7 @@ export async function GET(request: NextRequest) {
 
             const havePrivilege = await isPrivileged(
                 request,
-                "users:read"
+                "users:view"
             );
 
             if (!havePrivilege) {

@@ -36,7 +36,7 @@ export async function isPrivileged(request : NextRequest , privilege : string) :
         return false
     }
 
-    if(user.privileges.includes("superadmin:access")){
+    if(user.privileges.includes("*")){
         return true
     }
 
