@@ -112,156 +112,293 @@ console.log("GET Users Request:", request);
 }
 
 // Create a new user
+
 export async function POST(request: NextRequest) {
-  const havePrivilege =
-    (await isPrivileged(request, "users:add")) ||
-    (await isPrivileged(request, "superadmin:access"));
-
-  if (!havePrivilege) {
-    return NextResponse.json(
-      {
-        message: "You do not have the privilege to view users",
-      },
-      {
-        status: 403,
-      },
-    );
-  }
-
   try {
-    // Get request body
+    // 1. Check authentication and authorization
+    const canCreateUser =
+      (await isPrivileged(request, "users:add")) ||
+      (await isPrivileged(request, "superadmin:access"));
+
+    if (!canCreateUser) {
+      return NextResponse.json(
+        {
+          message: "You do not have permission to create users.",
+        },
+        { status: 403 }
+      );
+    }
+
+    // 2. Read request body
     const body = await request.json();
 
-    // Validate request body using Zod
+    // 3. Validate request body
     const parsedBody = UserRegistrationRequestSchema.parse(body);
 
-    // Check whether username, email or phone already exists
+    // 4. Check duplicate role and privilege IDs
+    if (
+      new Set(parsedBody.roles).size !== parsedBody.roles.length ||
+      new Set(parsedBody.privileges).size !== parsedBody.privileges.length
+    ) {
+      return NextResponse.json(
+        {
+          message: "Duplicate role or privilege IDs are not allowed.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // 5. Only SUPER ADMIN can assign roles and privileges
+    const isSuperAdmin = await isPrivileged(
+      request,
+      "superadmin:access"
+    );
+
+    if (
+      !isSuperAdmin &&
+      (parsedBody.roles.length > 0 ||
+        parsedBody.privileges.length > 0)
+    ) {
+      return NextResponse.json(
+        {
+          message:
+            "Only SUPER ADMIN can assign roles and privileges.",
+        },
+        { status: 403 }
+      );
+    }
+
+    // 6. Check duplicate username, email and phone
     const existingUser = await prisma.user.findFirst({
       where: {
         OR: [
           { username: parsedBody.username },
-
-          ...(parsedBody.phone ? [{ phone: parsedBody.phone }] : []),
-
-          ...(parsedBody.email ? [{ email: parsedBody.email }] : []),
+          ...(parsedBody.email
+            ? [{ email: parsedBody.email }]
+            : []),
+          ...(parsedBody.phone
+            ? [{ phone: parsedBody.phone }]
+            : []),
         ],
       },
     });
 
-    // Handle duplicate records
     if (existingUser) {
       if (existingUser.username === parsedBody.username) {
         return NextResponse.json(
-          {
-            message: "Username already exists",
-          },
-          {
-            status: 409,
-          },
+          { message: "Username already exists." },
+          { status: 409 }
         );
       }
 
-      if (parsedBody.phone && existingUser.phone === parsedBody.phone) {
+      if (
+        parsedBody.email &&
+        existingUser.email === parsedBody.email
+      ) {
         return NextResponse.json(
-          {
-            message: "Phone number already exists",
-          },
-          {
-            status: 409,
-          },
+          { message: "Email already exists." },
+          { status: 409 }
         );
       }
 
-      if (parsedBody.email && existingUser.email === parsedBody.email) {
+      if (
+        parsedBody.phone &&
+        existingUser.phone === parsedBody.phone
+      ) {
         return NextResponse.json(
-          {
-            message: "Email already exists",
-          },
-          {
-            status: 409,
-          },
+          { message: "Phone number already exists." },
+          { status: 409 }
         );
       }
     }
 
-    // Hash password
-    const passwordHash = await bcrypt.hash(parsedBody.password, 12);
-
-    // Create new user
-    await prisma.user.create({
-      data: {
-        email: parsedBody.email,
-        name: parsedBody.name,
-        username: parsedBody.username,
-        passwordHash: passwordHash,
-        phone: parsedBody.phone,
+    // 7. Validate role IDs against UserRole model
+    const roles = await prisma.userRole.findMany({
+      where: {
+        id: {
+          in: parsedBody.roles,
+        },
+      },
+      select: {
+        id: true,
+        name: true,
       },
     });
 
-    // Return success response
-    return NextResponse.json(
-      {
-        message: "User created successfully",
-      },
-      {
-        status: 201,
-      },
-    );
-  } catch (error) {
-    // Handle Zod validation errors
-    if (error instanceof z.ZodError) {
+    if (roles.length !== parsedBody.roles.length) {
       return NextResponse.json(
         {
-          message: error.issues[0]?.message ?? "Invalid input",
+          message: "One or more role IDs are invalid.",
         },
-        {
-          status: 400,
-        },
+        { status: 400 }
       );
     }
 
-    // Handle Prisma unique constraint errors
+    // 8. Validate privilege IDs against UserPrivilege model
+    const privileges = await prisma.userPrivilege.findMany({
+      where: {
+        id: {
+          in: parsedBody.privileges,
+        },
+      },
+      select: {
+        id: true,
+        name: true,
+      },
+    });
+
+    if (privileges.length !== parsedBody.privileges.length) {
+      return NextResponse.json(
+        {
+          message: "One or more privilege IDs are invalid.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // 9. Hash password
+    const passwordHash = await bcrypt.hash(
+      parsedBody.password,
+      12
+    );
+
+    // 10. Create user and assign relationships
+    const newUser = await prisma.user.create({
+      data: {
+        name: parsedBody.name,
+        username: parsedBody.username,
+        email: parsedBody.email || null,
+        phone: parsedBody.phone || null,
+        passwordHash,
+        profileImage: parsedBody.profileImage ?? null,
+        status: parsedBody.status ?? "ACTIVE",
+
+        // Assign roles
+        roles: {
+          connect: roles.map((role) => ({
+            id: role.id,
+          })),
+        },
+
+        // Assign direct privileges
+        privileges: {
+          connect: privileges.map((privilege) => ({
+            id: privilege.id,
+          })),
+        },
+      },
+
+      include: {
+        roles: {
+          include: {
+            privileges: true,
+          },
+        },
+        privileges: true,
+      },
+    });
+
+    // 11. Calculate effective privileges
+    const effectivePrivileges = [
+      ...new Set([
+        ...newUser.privileges.map(
+          (privilege) => privilege.name
+        ),
+
+        ...newUser.roles.flatMap((role) =>
+          role.privileges.map(
+            (privilege) => privilege.name
+          )
+        ),
+      ]),
+    ];
+
+    // 12. Return successful response
+    return NextResponse.json(
+      {
+        message: "User created successfully.",
+
+        user: {
+          id: newUser.id,
+          name: newUser.name,
+          username: newUser.username,
+          email: newUser.email,
+          phone: newUser.phone,
+          profileImage: newUser.profileImage,
+          status: newUser.status,
+
+          roles: newUser.roles.map((role) => ({
+            id: role.id,
+            name: role.name,
+            description: role.description,
+          })),
+
+          directPrivileges: newUser.privileges.map(
+            (privilege) => ({
+              id: privilege.id,
+              name: privilege.name,
+              module: privilege.module,
+            })
+          ),
+
+          privileges: effectivePrivileges,
+        },
+      },
+      { status: 201 }
+    );
+
+  } catch (error) {
+    // 13. Handle Zod validation errors
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        {
+          message:
+            error.issues[0]?.message ?? "Invalid input.",
+          errors: error.issues,
+        },
+        { status: 400 }
+      );
+    }
+
+    // 14. Handle Prisma unique constraint errors
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
-      const field = error.meta?.target;
-
       return NextResponse.json(
         {
-          message: "Username, email or phone number already exists",
-          field: field,
+          message:
+            "Username, email or phone number already exists.",
+          field: error.meta?.target,
         },
-        {
-          status: 409,
-        },
+        { status: 409 }
       );
     }
 
-    // Log unexpected errors
-    // console.error("User registration error:", error);
+    // 15. Handle unexpected errors
+    console.error("User creation error:", error);
 
     return NextResponse.json(
       {
-        message: "Internal server error",
+        message: "Internal server error.",
       },
-      {
-        status: 500,
-      },
+      { status: 500 }
     );
   }
 }
 
+
 // Update user information
+
 export async function PUT(request: NextRequest) {
   try {
-    // 1. Get user ID
+    // 1. Get target user ID
     const id = request.nextUrl.searchParams.get("id");
 
     if (!id) {
       return NextResponse.json(
-        { message: "User ID is required" },
-        { status: 400 },
+        { message: "User ID is required." },
+        { status: 400 }
       );
     }
 
@@ -270,57 +407,100 @@ export async function PUT(request: NextRequest) {
 
     if (!requestedUser) {
       return NextResponse.json(
-        { message: "You are not logged in" },
-        { status: 401 },
+        { message: "You are not logged in." },
+        { status: 401 }
       );
     }
 
-    // 3. Check admin privilege
-    const havePrivilege = await isPrivileged(request, "users:edit");
+    // 3. Check privileges
+    const isSuperAdmin = await isPrivileged(
+      request,
+      "superadmin:access"
+    );
 
-    // 4. Prevent normal users from editing other users
+    const havePrivilege =
+      (await isPrivileged(request, "users:edit")) ||
+      isSuperAdmin;
+
+    // 4. Prevent unauthorized editing of other users
     if (requestedUser.id !== id && !havePrivilege) {
       return NextResponse.json(
         {
-          message: "You do not have permission to edit this user",
+          message: "You do not have permission to edit this user.",
         },
-        { status: 403 },
+        { status: 403 }
       );
     }
 
-    // 5. Check whether target user exists and is not deleted
-    const user = await prisma.user.findFirst({
+    // 5. Find target user
+    const existingUser = await prisma.user.findFirst({
       where: {
-        id: id,
+        id,
         isDeleted: false,
       },
     });
 
-    if (!user) {
+    if (!existingUser) {
       return NextResponse.json(
-        { message: "User not found or has been deleted" },
-        { status: 404 },
+        { message: "User not found or has been deleted." },
+        { status: 404 }
       );
     }
 
-    // 6. Validate request body
+    // 6. Read and validate request body
     const body = await request.json();
 
     const parsedBody = havePrivilege
       ? UserUpdateByAdminRequestSchema.parse(body)
       : UserSelfUpdateRequestSchema.parse(body);
 
-    // 7. Check duplicate username, email and phone
+    // 7. Only SUPER ADMIN can assign roles and privileges
+    if (
+      !isSuperAdmin &&
+      (parsedBody.roles !== undefined ||
+        parsedBody.privileges !== undefined)
+    ) {
+      return NextResponse.json(
+        {
+          message:
+            "Only SUPER ADMIN can assign roles and privileges.",
+        },
+        { status: 403 }
+      );
+    }
+
+    // 8. Check duplicate role and privilege IDs
+    if (
+      (parsedBody.roles !== undefined &&
+        new Set(parsedBody.roles).size !== parsedBody.roles.length) ||
+      (parsedBody.privileges !== undefined &&
+        new Set(parsedBody.privileges).size !== parsedBody.privileges.length)
+    ) {
+      return NextResponse.json(
+        {
+          message: "Duplicate role or privilege IDs are not allowed.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // 9. Check duplicate username, email and phone
     const duplicateConditions = [
-      ...(parsedBody.username ? [{ username: parsedBody.username }] : []),
+      ...(parsedBody.username
+        ? [{ username: parsedBody.username }]
+        : []),
 
-      ...(parsedBody.email ? [{ email: parsedBody.email }] : []),
+      ...(parsedBody.email
+        ? [{ email: parsedBody.email }]
+        : []),
 
-      ...(parsedBody.phone ? [{ phone: parsedBody.phone }] : []),
+      ...(parsedBody.phone
+        ? [{ phone: parsedBody.phone }]
+        : []),
     ];
 
     if (duplicateConditions.length > 0) {
-      const existingUser = await prisma.user.findFirst({
+      const duplicateUser = await prisma.user.findFirst({
         where: {
           id: { not: id },
           isDeleted: false,
@@ -328,34 +508,87 @@ export async function PUT(request: NextRequest) {
         },
       });
 
-      if (existingUser) {
+      if (duplicateUser) {
         if (
           parsedBody.username &&
-          existingUser.username === parsedBody.username
+          duplicateUser.username === parsedBody.username
         ) {
           return NextResponse.json(
-            { message: "Username already exists" },
-            { status: 409 },
+            { message: "Username already exists." },
+            { status: 409 }
           );
         }
 
-        if (parsedBody.email && existingUser.email === parsedBody.email) {
+        if (
+          parsedBody.email &&
+          duplicateUser.email === parsedBody.email
+        ) {
           return NextResponse.json(
-            { message: "Email already exists" },
-            { status: 409 },
+            { message: "Email already exists." },
+            { status: 409 }
           );
         }
 
-        if (parsedBody.phone && existingUser.phone === parsedBody.phone) {
+        if (
+          parsedBody.phone &&
+          duplicateUser.phone === parsedBody.phone
+        ) {
           return NextResponse.json(
-            { message: "Phone number already exists" },
-            { status: 409 },
+            { message: "Phone number already exists." },
+            { status: 409 }
           );
         }
       }
     }
 
-    // 8. Prepare personal information updates
+    // 10. Validate role IDs
+    if (parsedBody.roles !== undefined) {
+      const existingRoles = await prisma.userRole.findMany({
+        where: {
+          id: {
+            in: parsedBody.roles,
+          },
+        },
+        select: {
+          id: true,
+        },
+      });
+
+      if (existingRoles.length !== parsedBody.roles.length) {
+        return NextResponse.json(
+          { message: "One or more role IDs are invalid." },
+          { status: 400 }
+        );
+      }
+    }
+
+    // 11. Validate privilege IDs
+    if (parsedBody.privileges !== undefined) {
+      const existingPrivileges =
+        await prisma.userPrivilege.findMany({
+          where: {
+            id: {
+              in: parsedBody.privileges,
+            },
+          },
+          select: {
+            id: true,
+          },
+        });
+
+      if (
+        existingPrivileges.length !== parsedBody.privileges.length
+      ) {
+        return NextResponse.json(
+          {
+            message: "One or more privilege IDs are invalid.",
+          },
+          { status: 400 }
+        );
+      }
+    }
+
+    // 12. Prepare update data
     const updateData: Prisma.UserUpdateInput = {
       ...(parsedBody.name !== undefined && {
         name: parsedBody.name,
@@ -378,14 +611,15 @@ export async function PUT(request: NextRequest) {
       }),
     };
 
-    // 9. Admin-only updates
+    // 13. Admin-only fields
     if (havePrivilege) {
-      // Update account status
       if (parsedBody.status !== undefined) {
         updateData.status = parsedBody.status;
       }
+    }
 
-      // Update assigned roles
+    // 14. SUPER ADMIN-only relationship updates
+    if (isSuperAdmin) {
       if (parsedBody.roles !== undefined) {
         updateData.roles = {
           set: parsedBody.roles.map((roleId) => ({
@@ -394,7 +628,6 @@ export async function PUT(request: NextRequest) {
         };
       }
 
-      // Update assigned privileges
       if (parsedBody.privileges !== undefined) {
         updateData.privileges = {
           set: parsedBody.privileges.map((privilegeId) => ({
@@ -404,98 +637,128 @@ export async function PUT(request: NextRequest) {
       }
     }
 
-    // 10. Update only non-deleted users
-    const updateResult = await prisma.user.updateMany({
+    // 15. Update user and relationships
+    const updatedUser = await prisma.user.update({
       where: {
-        id: id,
+        id,
         isDeleted: false,
       },
+
       data: updateData,
-    });
 
-    // 11. Check whether update was successful
-    if (updateResult.count === 0) {
-      return NextResponse.json(
-        { message: "User not found or has been deleted" },
-        { status: 404 },
-      );
-    }
-
-    // 12. Retrieve updated user
-    const updatedUser = await prisma.user.findUnique({
-      where: {
-        id: id,
-      },
-      select: {
-        id: true,
-        name: true,
-        username: true,
-        email: true,
-        phone: true,
-        profileImage: true,
-        status: true,
-        roles: true,
+      include: {
+        roles: {
+          include: {
+            privileges: true,
+          },
+        },
         privileges: true,
-        createdAt: true,
-        updatedAt: true,
       },
     });
 
-    // 13. Return updated user
+    // 16. Calculate effective privileges
+    const effectivePrivileges = [
+      ...new Set([
+        ...updatedUser.privileges.map(
+          (privilege) => privilege.name
+        ),
+
+        ...updatedUser.roles.flatMap((role) =>
+          role.privileges.map(
+            (privilege) => privilege.name
+          )
+        ),
+      ]),
+    ];
+
+    // 17. Return updated user
     return NextResponse.json(
       {
-        message: "User updated successfully",
-        data: updatedUser,
+        message: "User updated successfully.",
+
+        data: {
+          id: updatedUser.id,
+          name: updatedUser.name,
+          username: updatedUser.username,
+          email: updatedUser.email,
+          phone: updatedUser.phone,
+          profileImage: updatedUser.profileImage,
+          status: updatedUser.status,
+
+          roles: updatedUser.roles.map((role) => ({
+            id: role.id,
+            name: role.name,
+            description: role.description,
+          })),
+
+          directPrivileges: updatedUser.privileges.map(
+            (privilege) => ({
+              id: privilege.id,
+              name: privilege.name,
+              module: privilege.module,
+            })
+          ),
+
+          privileges: effectivePrivileges,
+
+          createdAt: updatedUser.createdAt,
+          updatedAt: updatedUser.updatedAt,
+        },
       },
-      { status: 200 },
+      { status: 200 }
     );
+
   } catch (error) {
-    // Zod validation errors
+    // 18. Zod validation errors
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         {
-          message: error.issues[0]?.message ?? "Invalid input",
+          message:
+            error.issues[0]?.message ?? "Invalid input.",
           errors: error.issues,
         },
-        { status: 400 },
+        { status: 400 }
       );
     }
 
-    // Prisma unique constraint errors
+    // 19. Prisma unique constraint errors
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2002"
     ) {
       return NextResponse.json(
         {
-          message: "Username, email or phone number already exists",
+          message:
+            "Username, email or phone number already exists.",
           field: error.meta?.target,
         },
-        { status: 409 },
+        { status: 409 }
       );
     }
 
-    // Missing related records
+    // 20. Missing records
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
       error.code === "P2025"
     ) {
       return NextResponse.json(
         {
-          message: "User, role or privilege record not found",
+          message: "User, role or privilege record not found.",
         },
-        { status: 404 },
+        { status: 404 }
       );
     }
 
+    // 21. Unexpected errors
     console.error("User update error:", error);
 
     return NextResponse.json(
-      { message: "Internal server error" },
-      { status: 500 },
+      { message: "Internal server error." },
+      { status: 500 }
     );
   }
 }
+
 
 // DELETE user
 export async function DELETE(request: NextRequest) {
