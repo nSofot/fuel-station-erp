@@ -130,6 +130,7 @@ export const UserRoleScalarFieldEnum = {
   id: 'id',
   name: 'name',
   description: 'description',
+  isDeleted: 'isDeleted',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -142,6 +143,7 @@ export const UserPrivilegeScalarFieldEnum = {
   name: 'name',
   module: 'module',
   description: 'description',
+  isDeleted: 'isDeleted',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -183,6 +185,7 @@ export const EmployeeScalarFieldEnum = {
   bankBranch: 'bankBranch',
   bankAccount: 'bankAccount',
   userId: 'userId',
+  isDeleted: 'isDeleted',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -198,6 +201,7 @@ export const FuelProductScalarFieldEnum = {
   status: 'status',
   currentSellingPrice: 'currentSellingPrice',
   currentPurchasePrice: 'currentPurchasePrice',
+  isDeleted: 'isDeleted',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -277,6 +281,7 @@ export const SupplierScalarFieldEnum = {
   address: 'address',
   isPrimary: 'isPrimary',
   isActive: 'isActive',
+  isDeleted: 'isDeleted',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -515,9 +520,11 @@ export const CustomerScalarFieldEnum = {
   phone: 'phone',
   email: 'email',
   address: 'address',
+  tinNumber: 'tinNumber',
   creditLimit: 'creditLimit',
   openingBalance: 'openingBalance',
   isActive: 'isActive',
+  isDeleted: 'isDeleted',
   allowCredit: 'allowCredit',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'

@@ -44,6 +44,7 @@ export type FuelProductMinAggregateOutputType = {
   status: $Enums.FuelStatus | null
   currentSellingPrice: runtime.Decimal | null
   currentPurchasePrice: runtime.Decimal | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,6 +57,7 @@ export type FuelProductMaxAggregateOutputType = {
   status: $Enums.FuelStatus | null
   currentSellingPrice: runtime.Decimal | null
   currentPurchasePrice: runtime.Decimal | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -68,6 +70,7 @@ export type FuelProductCountAggregateOutputType = {
   status: number
   currentSellingPrice: number
   currentPurchasePrice: number
+  isDeleted: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -92,6 +95,7 @@ export type FuelProductMinAggregateInputType = {
   status?: true
   currentSellingPrice?: true
   currentPurchasePrice?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -104,6 +108,7 @@ export type FuelProductMaxAggregateInputType = {
   status?: true
   currentSellingPrice?: true
   currentPurchasePrice?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -116,6 +121,7 @@ export type FuelProductCountAggregateInputType = {
   status?: true
   currentSellingPrice?: true
   currentPurchasePrice?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -215,6 +221,7 @@ export type FuelProductGroupByOutputType = {
   status: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal
   currentPurchasePrice: runtime.Decimal | null
+  isDeleted: boolean
   createdAt: Date
   updatedAt: Date
   _count: FuelProductCountAggregateOutputType | null
@@ -250,6 +257,7 @@ export type FuelProductWhereInput = {
   status?: Prisma.EnumFuelStatusFilter<"FuelProduct"> | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFilter<"FuelProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.DecimalNullableFilter<"FuelProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFilter<"FuelProduct"> | boolean
   createdAt?: Prisma.DateTimeFilter<"FuelProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FuelProduct"> | Date | string
   tanks?: Prisma.StorageTankListRelationFilter
@@ -269,6 +277,7 @@ export type FuelProductOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   currentSellingPrice?: Prisma.SortOrder
   currentPurchasePrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   tanks?: Prisma.StorageTankOrderByRelationAggregateInput
@@ -291,6 +300,7 @@ export type FuelProductWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumFuelStatusFilter<"FuelProduct"> | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFilter<"FuelProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.DecimalNullableFilter<"FuelProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFilter<"FuelProduct"> | boolean
   createdAt?: Prisma.DateTimeFilter<"FuelProduct"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"FuelProduct"> | Date | string
   tanks?: Prisma.StorageTankListRelationFilter
@@ -310,6 +320,7 @@ export type FuelProductOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   currentSellingPrice?: Prisma.SortOrder
   currentPurchasePrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FuelProductCountOrderByAggregateInput
@@ -330,6 +341,7 @@ export type FuelProductScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumFuelStatusWithAggregatesFilter<"FuelProduct"> | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalWithAggregatesFilter<"FuelProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.DecimalNullableWithAggregatesFilter<"FuelProduct"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"FuelProduct"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"FuelProduct"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"FuelProduct"> | Date | string
 }
@@ -342,6 +354,7 @@ export type FuelProductCreateInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankCreateNestedManyWithoutFuelProductInput
@@ -361,6 +374,7 @@ export type FuelProductUncheckedCreateInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankUncheckedCreateNestedManyWithoutFuelProductInput
@@ -380,6 +394,7 @@ export type FuelProductUpdateInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUpdateManyWithoutFuelProductNestedInput
@@ -399,6 +414,7 @@ export type FuelProductUncheckedUpdateInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUncheckedUpdateManyWithoutFuelProductNestedInput
@@ -418,6 +434,7 @@ export type FuelProductCreateManyInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -430,6 +447,7 @@ export type FuelProductUpdateManyMutationInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -442,6 +460,7 @@ export type FuelProductUncheckedUpdateManyInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -454,6 +473,7 @@ export type FuelProductCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   currentSellingPrice?: Prisma.SortOrder
   currentPurchasePrice?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -471,6 +491,7 @@ export type FuelProductMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   currentSellingPrice?: Prisma.SortOrder
   currentPurchasePrice?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -483,6 +504,7 @@ export type FuelProductMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   currentSellingPrice?: Prisma.SortOrder
   currentPurchasePrice?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -615,6 +637,7 @@ export type FuelProductCreateWithoutPricesInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankCreateNestedManyWithoutFuelProductInput
@@ -633,6 +656,7 @@ export type FuelProductUncheckedCreateWithoutPricesInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankUncheckedCreateNestedManyWithoutFuelProductInput
@@ -667,6 +691,7 @@ export type FuelProductUpdateWithoutPricesInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUpdateManyWithoutFuelProductNestedInput
@@ -685,6 +710,7 @@ export type FuelProductUncheckedUpdateWithoutPricesInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUncheckedUpdateManyWithoutFuelProductNestedInput
@@ -703,6 +729,7 @@ export type FuelProductCreateWithoutTanksInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   nozzles?: Prisma.NozzleCreateNestedManyWithoutFuelProductInput
@@ -721,6 +748,7 @@ export type FuelProductUncheckedCreateWithoutTanksInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   nozzles?: Prisma.NozzleUncheckedCreateNestedManyWithoutFuelProductInput
@@ -755,6 +783,7 @@ export type FuelProductUpdateWithoutTanksInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nozzles?: Prisma.NozzleUpdateManyWithoutFuelProductNestedInput
@@ -773,6 +802,7 @@ export type FuelProductUncheckedUpdateWithoutTanksInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   nozzles?: Prisma.NozzleUncheckedUpdateManyWithoutFuelProductNestedInput
@@ -791,6 +821,7 @@ export type FuelProductCreateWithoutStockMovementsInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankCreateNestedManyWithoutFuelProductInput
@@ -809,6 +840,7 @@ export type FuelProductUncheckedCreateWithoutStockMovementsInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankUncheckedCreateNestedManyWithoutFuelProductInput
@@ -843,6 +875,7 @@ export type FuelProductUpdateWithoutStockMovementsInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUpdateManyWithoutFuelProductNestedInput
@@ -861,6 +894,7 @@ export type FuelProductUncheckedUpdateWithoutStockMovementsInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUncheckedUpdateManyWithoutFuelProductNestedInput
@@ -879,6 +913,7 @@ export type FuelProductCreateWithoutPurchaseItemsInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankCreateNestedManyWithoutFuelProductInput
@@ -897,6 +932,7 @@ export type FuelProductUncheckedCreateWithoutPurchaseItemsInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankUncheckedCreateNestedManyWithoutFuelProductInput
@@ -931,6 +967,7 @@ export type FuelProductUpdateWithoutPurchaseItemsInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUpdateManyWithoutFuelProductNestedInput
@@ -949,6 +986,7 @@ export type FuelProductUncheckedUpdateWithoutPurchaseItemsInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUncheckedUpdateManyWithoutFuelProductNestedInput
@@ -967,6 +1005,7 @@ export type FuelProductCreateWithoutDeliveryItemsInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankCreateNestedManyWithoutFuelProductInput
@@ -985,6 +1024,7 @@ export type FuelProductUncheckedCreateWithoutDeliveryItemsInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankUncheckedCreateNestedManyWithoutFuelProductInput
@@ -1019,6 +1059,7 @@ export type FuelProductUpdateWithoutDeliveryItemsInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUpdateManyWithoutFuelProductNestedInput
@@ -1037,6 +1078,7 @@ export type FuelProductUncheckedUpdateWithoutDeliveryItemsInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUncheckedUpdateManyWithoutFuelProductNestedInput
@@ -1055,6 +1097,7 @@ export type FuelProductCreateWithoutNozzlesInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankCreateNestedManyWithoutFuelProductInput
@@ -1073,6 +1116,7 @@ export type FuelProductUncheckedCreateWithoutNozzlesInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankUncheckedCreateNestedManyWithoutFuelProductInput
@@ -1107,6 +1151,7 @@ export type FuelProductUpdateWithoutNozzlesInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUpdateManyWithoutFuelProductNestedInput
@@ -1125,6 +1170,7 @@ export type FuelProductUncheckedUpdateWithoutNozzlesInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUncheckedUpdateManyWithoutFuelProductNestedInput
@@ -1143,6 +1189,7 @@ export type FuelProductCreateWithoutSalesInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankCreateNestedManyWithoutFuelProductInput
@@ -1161,6 +1208,7 @@ export type FuelProductUncheckedCreateWithoutSalesInput = {
   status?: $Enums.FuelStatus
   currentSellingPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tanks?: Prisma.StorageTankUncheckedCreateNestedManyWithoutFuelProductInput
@@ -1195,6 +1243,7 @@ export type FuelProductUpdateWithoutSalesInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUpdateManyWithoutFuelProductNestedInput
@@ -1213,6 +1262,7 @@ export type FuelProductUncheckedUpdateWithoutSalesInput = {
   status?: Prisma.EnumFuelStatusFieldUpdateOperationsInput | $Enums.FuelStatus
   currentSellingPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   currentPurchasePrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tanks?: Prisma.StorageTankUncheckedUpdateManyWithoutFuelProductNestedInput
@@ -1316,6 +1366,7 @@ export type FuelProductSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   status?: boolean
   currentSellingPrice?: boolean
   currentPurchasePrice?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tanks?: boolean | Prisma.FuelProduct$tanksArgs<ExtArgs>
@@ -1336,6 +1387,7 @@ export type FuelProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   status?: boolean
   currentSellingPrice?: boolean
   currentPurchasePrice?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["fuelProduct"]>
@@ -1348,6 +1400,7 @@ export type FuelProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   status?: boolean
   currentSellingPrice?: boolean
   currentPurchasePrice?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["fuelProduct"]>
@@ -1360,11 +1413,12 @@ export type FuelProductSelectScalar = {
   status?: boolean
   currentSellingPrice?: boolean
   currentPurchasePrice?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type FuelProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "description" | "status" | "currentSellingPrice" | "currentPurchasePrice" | "createdAt" | "updatedAt", ExtArgs["result"]["fuelProduct"]>
+export type FuelProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "description" | "status" | "currentSellingPrice" | "currentPurchasePrice" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["fuelProduct"]>
 export type FuelProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tanks?: boolean | Prisma.FuelProduct$tanksArgs<ExtArgs>
   nozzles?: boolean | Prisma.FuelProduct$nozzlesArgs<ExtArgs>
@@ -1397,6 +1451,7 @@ export type $FuelProductPayload<ExtArgs extends runtime.Types.Extensions.Interna
     status: $Enums.FuelStatus
     currentSellingPrice: runtime.Decimal
     currentPurchasePrice: runtime.Decimal | null
+    isDeleted: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["fuelProduct"]>
@@ -1836,6 +1891,7 @@ export interface FuelProductFieldRefs {
   readonly status: Prisma.FieldRef<"FuelProduct", 'FuelStatus'>
   readonly currentSellingPrice: Prisma.FieldRef<"FuelProduct", 'Decimal'>
   readonly currentPurchasePrice: Prisma.FieldRef<"FuelProduct", 'Decimal'>
+  readonly isDeleted: Prisma.FieldRef<"FuelProduct", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"FuelProduct", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"FuelProduct", 'DateTime'>
 }

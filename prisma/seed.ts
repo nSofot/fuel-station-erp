@@ -149,6 +149,32 @@ const privilegeData: Prisma.UserPrivilegeCreateInput[] = [
       "Update selling prices and other configured prices for different fuel types.",
   },
 
+  // Suppliers
+  {
+    name: "suppliers:view",
+    module: "Suppliers",
+    description:
+      "View the list of suppliers and their contact information.",
+  },
+  {
+    name: "suppliers:add",
+    module: "Suppliers",
+    description:
+      "Create new supplier records and register supplier information.",
+  },
+  {
+    name: "suppliers:edit",
+    module: "Suppliers",
+    description:
+      "Update existing supplier information and contact details.",
+  },
+  {
+    name: "suppliers:delete",
+    module: "Suppliers",
+    description:
+      "Delete or deactivate supplier records.",
+  },
+  
   // Purchases
   {
     name: "purchases:view",

@@ -28,6 +28,7 @@ export type UserRoleMinAggregateOutputType = {
   id: string | null
   name: string | null
   description: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +37,7 @@ export type UserRoleMaxAggregateOutputType = {
   id: string | null
   name: string | null
   description: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +46,7 @@ export type UserRoleCountAggregateOutputType = {
   id: number
   name: number
   description: number
+  isDeleted: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -54,6 +57,7 @@ export type UserRoleMinAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +66,7 @@ export type UserRoleMaxAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +75,7 @@ export type UserRoleCountAggregateInputType = {
   id?: true
   name?: true
   description?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -151,6 +157,7 @@ export type UserRoleGroupByOutputType = {
   id: string
   name: string
   description: string | null
+  isDeleted: boolean
   createdAt: Date
   updatedAt: Date
   _count: UserRoleCountAggregateOutputType | null
@@ -180,6 +187,7 @@ export type UserRoleWhereInput = {
   id?: Prisma.StringFilter<"UserRole"> | string
   name?: Prisma.StringFilter<"UserRole"> | string
   description?: Prisma.StringNullableFilter<"UserRole"> | string | null
+  isDeleted?: Prisma.BoolFilter<"UserRole"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
   users?: Prisma.UserListRelationFilter
@@ -190,6 +198,7 @@ export type UserRoleOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   users?: Prisma.UserOrderByRelationAggregateInput
@@ -203,6 +212,7 @@ export type UserRoleWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.UserRoleWhereInput[]
   NOT?: Prisma.UserRoleWhereInput | Prisma.UserRoleWhereInput[]
   description?: Prisma.StringNullableFilter<"UserRole"> | string | null
+  isDeleted?: Prisma.BoolFilter<"UserRole"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
   users?: Prisma.UserListRelationFilter
@@ -213,6 +223,7 @@ export type UserRoleOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserRoleCountOrderByAggregateInput
@@ -227,6 +238,7 @@ export type UserRoleScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"UserRole"> | string
   name?: Prisma.StringWithAggregatesFilter<"UserRole"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"UserRole"> | string | null
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"UserRole"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserRole"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserRole"> | Date | string
 }
@@ -235,6 +247,7 @@ export type UserRoleCreateInput = {
   id?: string
   name: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutRolesInput
@@ -245,6 +258,7 @@ export type UserRoleUncheckedCreateInput = {
   id?: string
   name: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutRolesInput
@@ -255,6 +269,7 @@ export type UserRoleUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutRolesNestedInput
@@ -265,6 +280,7 @@ export type UserRoleUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutRolesNestedInput
@@ -275,6 +291,7 @@ export type UserRoleCreateManyInput = {
   id?: string
   name: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -283,6 +300,7 @@ export type UserRoleUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -291,6 +309,7 @@ export type UserRoleUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -309,6 +328,7 @@ export type UserRoleCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -317,6 +337,7 @@ export type UserRoleMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -325,6 +346,7 @@ export type UserRoleMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -409,6 +431,7 @@ export type UserRoleCreateWithoutUsersInput = {
   id?: string
   name: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   privileges?: Prisma.UserPrivilegeCreateNestedManyWithoutRolesInput
@@ -418,6 +441,7 @@ export type UserRoleUncheckedCreateWithoutUsersInput = {
   id?: string
   name: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   privileges?: Prisma.UserPrivilegeUncheckedCreateNestedManyWithoutRolesInput
@@ -451,6 +475,7 @@ export type UserRoleScalarWhereInput = {
   id?: Prisma.StringFilter<"UserRole"> | string
   name?: Prisma.StringFilter<"UserRole"> | string
   description?: Prisma.StringNullableFilter<"UserRole"> | string | null
+  isDeleted?: Prisma.BoolFilter<"UserRole"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserRole"> | Date | string
 }
@@ -459,6 +484,7 @@ export type UserRoleCreateWithoutPrivilegesInput = {
   id?: string
   name: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutRolesInput
@@ -468,6 +494,7 @@ export type UserRoleUncheckedCreateWithoutPrivilegesInput = {
   id?: string
   name: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutRolesInput
@@ -498,6 +525,7 @@ export type UserRoleUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   privileges?: Prisma.UserPrivilegeUpdateManyWithoutRolesNestedInput
@@ -507,6 +535,7 @@ export type UserRoleUncheckedUpdateWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   privileges?: Prisma.UserPrivilegeUncheckedUpdateManyWithoutRolesNestedInput
@@ -516,6 +545,7 @@ export type UserRoleUncheckedUpdateManyWithoutUsersInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -524,6 +554,7 @@ export type UserRoleUpdateWithoutPrivilegesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutRolesNestedInput
@@ -533,6 +564,7 @@ export type UserRoleUncheckedUpdateWithoutPrivilegesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutRolesNestedInput
@@ -542,6 +574,7 @@ export type UserRoleUncheckedUpdateManyWithoutPrivilegesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -590,6 +623,7 @@ export type UserRoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   id?: boolean
   name?: boolean
   description?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   users?: boolean | Prisma.UserRole$usersArgs<ExtArgs>
@@ -601,6 +635,7 @@ export type UserRoleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   name?: boolean
   description?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["userRole"]>
@@ -609,6 +644,7 @@ export type UserRoleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   id?: boolean
   name?: boolean
   description?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["userRole"]>
@@ -617,11 +653,12 @@ export type UserRoleSelectScalar = {
   id?: boolean
   name?: boolean
   description?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["userRole"]>
+export type UserRoleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["userRole"]>
 export type UserRoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.UserRole$usersArgs<ExtArgs>
   privileges?: boolean | Prisma.UserRole$privilegesArgs<ExtArgs>
@@ -640,6 +677,7 @@ export type $UserRolePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     id: string
     name: string
     description: string | null
+    isDeleted: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["userRole"]>
@@ -1070,6 +1108,7 @@ export interface UserRoleFieldRefs {
   readonly id: Prisma.FieldRef<"UserRole", 'String'>
   readonly name: Prisma.FieldRef<"UserRole", 'String'>
   readonly description: Prisma.FieldRef<"UserRole", 'String'>
+  readonly isDeleted: Prisma.FieldRef<"UserRole", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"UserRole", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"UserRole", 'DateTime'>
 }

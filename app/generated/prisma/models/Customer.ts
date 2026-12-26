@@ -45,9 +45,11 @@ export type CustomerMinAggregateOutputType = {
   phone: string | null
   email: string | null
   address: string | null
+  tinNumber: string | null
   creditLimit: runtime.Decimal | null
   openingBalance: runtime.Decimal | null
   isActive: boolean | null
+  isDeleted: boolean | null
   allowCredit: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -62,9 +64,11 @@ export type CustomerMaxAggregateOutputType = {
   phone: string | null
   email: string | null
   address: string | null
+  tinNumber: string | null
   creditLimit: runtime.Decimal | null
   openingBalance: runtime.Decimal | null
   isActive: boolean | null
+  isDeleted: boolean | null
   allowCredit: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -79,9 +83,11 @@ export type CustomerCountAggregateOutputType = {
   phone: number
   email: number
   address: number
+  tinNumber: number
   creditLimit: number
   openingBalance: number
   isActive: number
+  isDeleted: number
   allowCredit: number
   createdAt: number
   updatedAt: number
@@ -108,9 +114,11 @@ export type CustomerMinAggregateInputType = {
   phone?: true
   email?: true
   address?: true
+  tinNumber?: true
   creditLimit?: true
   openingBalance?: true
   isActive?: true
+  isDeleted?: true
   allowCredit?: true
   createdAt?: true
   updatedAt?: true
@@ -125,9 +133,11 @@ export type CustomerMaxAggregateInputType = {
   phone?: true
   email?: true
   address?: true
+  tinNumber?: true
   creditLimit?: true
   openingBalance?: true
   isActive?: true
+  isDeleted?: true
   allowCredit?: true
   createdAt?: true
   updatedAt?: true
@@ -142,9 +152,11 @@ export type CustomerCountAggregateInputType = {
   phone?: true
   email?: true
   address?: true
+  tinNumber?: true
   creditLimit?: true
   openingBalance?: true
   isActive?: true
+  isDeleted?: true
   allowCredit?: true
   createdAt?: true
   updatedAt?: true
@@ -246,9 +258,11 @@ export type CustomerGroupByOutputType = {
   phone: string
   email: string | null
   address: string | null
+  tinNumber: string | null
   creditLimit: runtime.Decimal
   openingBalance: runtime.Decimal
   isActive: boolean
+  isDeleted: boolean
   allowCredit: boolean
   createdAt: Date
   updatedAt: Date
@@ -286,9 +300,11 @@ export type CustomerWhereInput = {
   phone?: Prisma.StringFilter<"Customer"> | string
   email?: Prisma.StringNullableFilter<"Customer"> | string | null
   address?: Prisma.StringNullableFilter<"Customer"> | string | null
+  tinNumber?: Prisma.StringNullableFilter<"Customer"> | string | null
   creditLimit?: Prisma.DecimalFilter<"Customer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFilter<"Customer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFilter<"Customer"> | boolean
+  isDeleted?: Prisma.BoolFilter<"Customer"> | boolean
   allowCredit?: Prisma.BoolFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
@@ -306,9 +322,11 @@ export type CustomerOrderByWithRelationInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  tinNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   creditLimit?: Prisma.SortOrder
   openingBalance?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   allowCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -320,25 +338,27 @@ export type CustomerOrderByWithRelationInput = {
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   id?: string
   customerNumber?: string
+  nicNumber?: string
+  phone?: string
+  email?: string
   AND?: Prisma.CustomerWhereInput | Prisma.CustomerWhereInput[]
   OR?: Prisma.CustomerWhereInput[]
   NOT?: Prisma.CustomerWhereInput | Prisma.CustomerWhereInput[]
   name?: Prisma.StringFilter<"Customer"> | string
   businessName?: Prisma.StringNullableFilter<"Customer"> | string | null
-  nicNumber?: Prisma.StringNullableFilter<"Customer"> | string | null
-  phone?: Prisma.StringFilter<"Customer"> | string
-  email?: Prisma.StringNullableFilter<"Customer"> | string | null
   address?: Prisma.StringNullableFilter<"Customer"> | string | null
+  tinNumber?: Prisma.StringNullableFilter<"Customer"> | string | null
   creditLimit?: Prisma.DecimalFilter<"Customer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFilter<"Customer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFilter<"Customer"> | boolean
+  isDeleted?: Prisma.BoolFilter<"Customer"> | boolean
   allowCredit?: Prisma.BoolFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Customer"> | Date | string
   sales?: Prisma.FuelSaleListRelationFilter
   payments?: Prisma.CustomerPaymentListRelationFilter
   receipts?: Prisma.ReceiptListRelationFilter
-}, "id" | "customerNumber">
+}, "id" | "customerNumber" | "nicNumber" | "phone" | "email">
 
 export type CustomerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -349,9 +369,11 @@ export type CustomerOrderByWithAggregationInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  tinNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   creditLimit?: Prisma.SortOrder
   openingBalance?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   allowCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -374,9 +396,11 @@ export type CustomerScalarWhereWithAggregatesInput = {
   phone?: Prisma.StringWithAggregatesFilter<"Customer"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   address?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
+  tinNumber?: Prisma.StringNullableWithAggregatesFilter<"Customer"> | string | null
   creditLimit?: Prisma.DecimalWithAggregatesFilter<"Customer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalWithAggregatesFilter<"Customer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolWithAggregatesFilter<"Customer"> | boolean
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"Customer"> | boolean
   allowCredit?: Prisma.BoolWithAggregatesFilter<"Customer"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Customer"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Customer"> | Date | string
@@ -391,9 +415,11 @@ export type CustomerCreateInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -411,9 +437,11 @@ export type CustomerUncheckedCreateInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -431,9 +459,11 @@ export type CustomerUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -451,9 +481,11 @@ export type CustomerUncheckedUpdateInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -471,9 +503,11 @@ export type CustomerCreateManyInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -488,9 +522,11 @@ export type CustomerUpdateManyMutationInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -505,9 +541,11 @@ export type CustomerUncheckedUpdateManyInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -527,9 +565,11 @@ export type CustomerCountOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  tinNumber?: Prisma.SortOrder
   creditLimit?: Prisma.SortOrder
   openingBalance?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   allowCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -549,9 +589,11 @@ export type CustomerMaxOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  tinNumber?: Prisma.SortOrder
   creditLimit?: Prisma.SortOrder
   openingBalance?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   allowCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -566,9 +608,11 @@ export type CustomerMinOrderByAggregateInput = {
   phone?: Prisma.SortOrder
   email?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  tinNumber?: Prisma.SortOrder
   creditLimit?: Prisma.SortOrder
   openingBalance?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   allowCredit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -639,9 +683,11 @@ export type CustomerCreateWithoutSalesInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -658,9 +704,11 @@ export type CustomerUncheckedCreateWithoutSalesInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -693,9 +741,11 @@ export type CustomerUpdateWithoutSalesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -712,9 +762,11 @@ export type CustomerUncheckedUpdateWithoutSalesInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -731,9 +783,11 @@ export type CustomerCreateWithoutPaymentsInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -750,9 +804,11 @@ export type CustomerUncheckedCreateWithoutPaymentsInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -785,9 +841,11 @@ export type CustomerUpdateWithoutPaymentsInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -804,9 +862,11 @@ export type CustomerUncheckedUpdateWithoutPaymentsInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -823,9 +883,11 @@ export type CustomerCreateWithoutReceiptsInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -842,9 +904,11 @@ export type CustomerUncheckedCreateWithoutReceiptsInput = {
   phone: string
   email?: string | null
   address?: string | null
+  tinNumber?: string | null
   creditLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -877,9 +941,11 @@ export type CustomerUpdateWithoutReceiptsInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -896,9 +962,11 @@ export type CustomerUncheckedUpdateWithoutReceiptsInput = {
   phone?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tinNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   creditLimit?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   openingBalance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   allowCredit?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -964,9 +1032,11 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   phone?: boolean
   email?: boolean
   address?: boolean
+  tinNumber?: boolean
   creditLimit?: boolean
   openingBalance?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -985,9 +1055,11 @@ export type CustomerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   phone?: boolean
   email?: boolean
   address?: boolean
+  tinNumber?: boolean
   creditLimit?: boolean
   openingBalance?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1002,9 +1074,11 @@ export type CustomerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   phone?: boolean
   email?: boolean
   address?: boolean
+  tinNumber?: boolean
   creditLimit?: boolean
   openingBalance?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1019,15 +1093,17 @@ export type CustomerSelectScalar = {
   phone?: boolean
   email?: boolean
   address?: boolean
+  tinNumber?: boolean
   creditLimit?: boolean
   openingBalance?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   allowCredit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerNumber" | "name" | "businessName" | "nicNumber" | "phone" | "email" | "address" | "creditLimit" | "openingBalance" | "isActive" | "allowCredit" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
+export type CustomerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "customerNumber" | "name" | "businessName" | "nicNumber" | "phone" | "email" | "address" | "tinNumber" | "creditLimit" | "openingBalance" | "isActive" | "isDeleted" | "allowCredit" | "createdAt" | "updatedAt", ExtArgs["result"]["customer"]>
 export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sales?: boolean | Prisma.Customer$salesArgs<ExtArgs>
   payments?: boolean | Prisma.Customer$paymentsArgs<ExtArgs>
@@ -1053,9 +1129,11 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     phone: string
     email: string | null
     address: string | null
+    tinNumber: string | null
     creditLimit: runtime.Decimal
     openingBalance: runtime.Decimal
     isActive: boolean
+    isDeleted: boolean
     allowCredit: boolean
     createdAt: Date
     updatedAt: Date
@@ -1493,9 +1571,11 @@ export interface CustomerFieldRefs {
   readonly phone: Prisma.FieldRef<"Customer", 'String'>
   readonly email: Prisma.FieldRef<"Customer", 'String'>
   readonly address: Prisma.FieldRef<"Customer", 'String'>
+  readonly tinNumber: Prisma.FieldRef<"Customer", 'String'>
   readonly creditLimit: Prisma.FieldRef<"Customer", 'Decimal'>
   readonly openingBalance: Prisma.FieldRef<"Customer", 'Decimal'>
   readonly isActive: Prisma.FieldRef<"Customer", 'Boolean'>
+  readonly isDeleted: Prisma.FieldRef<"Customer", 'Boolean'>
   readonly allowCredit: Prisma.FieldRef<"Customer", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Customer", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Customer", 'DateTime'>

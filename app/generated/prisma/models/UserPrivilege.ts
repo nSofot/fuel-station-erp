@@ -29,6 +29,7 @@ export type UserPrivilegeMinAggregateOutputType = {
   name: string | null
   module: string | null
   description: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -38,6 +39,7 @@ export type UserPrivilegeMaxAggregateOutputType = {
   name: string | null
   module: string | null
   description: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -47,6 +49,7 @@ export type UserPrivilegeCountAggregateOutputType = {
   name: number
   module: number
   description: number
+  isDeleted: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -58,6 +61,7 @@ export type UserPrivilegeMinAggregateInputType = {
   name?: true
   module?: true
   description?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -67,6 +71,7 @@ export type UserPrivilegeMaxAggregateInputType = {
   name?: true
   module?: true
   description?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -76,6 +81,7 @@ export type UserPrivilegeCountAggregateInputType = {
   name?: true
   module?: true
   description?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -158,6 +164,7 @@ export type UserPrivilegeGroupByOutputType = {
   name: string
   module: string
   description: string | null
+  isDeleted: boolean
   createdAt: Date
   updatedAt: Date
   _count: UserPrivilegeCountAggregateOutputType | null
@@ -188,6 +195,7 @@ export type UserPrivilegeWhereInput = {
   name?: Prisma.StringFilter<"UserPrivilege"> | string
   module?: Prisma.StringFilter<"UserPrivilege"> | string
   description?: Prisma.StringNullableFilter<"UserPrivilege"> | string | null
+  isDeleted?: Prisma.BoolFilter<"UserPrivilege"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserPrivilege"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserPrivilege"> | Date | string
   roles?: Prisma.UserRoleListRelationFilter
@@ -199,6 +207,7 @@ export type UserPrivilegeOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   module?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   roles?: Prisma.UserRoleOrderByRelationAggregateInput
@@ -213,6 +222,7 @@ export type UserPrivilegeWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserPrivilegeWhereInput | Prisma.UserPrivilegeWhereInput[]
   module?: Prisma.StringFilter<"UserPrivilege"> | string
   description?: Prisma.StringNullableFilter<"UserPrivilege"> | string | null
+  isDeleted?: Prisma.BoolFilter<"UserPrivilege"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserPrivilege"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserPrivilege"> | Date | string
   roles?: Prisma.UserRoleListRelationFilter
@@ -224,6 +234,7 @@ export type UserPrivilegeOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   module?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserPrivilegeCountOrderByAggregateInput
@@ -239,6 +250,7 @@ export type UserPrivilegeScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"UserPrivilege"> | string
   module?: Prisma.StringWithAggregatesFilter<"UserPrivilege"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"UserPrivilege"> | string | null
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"UserPrivilege"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserPrivilege"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserPrivilege"> | Date | string
 }
@@ -248,6 +260,7 @@ export type UserPrivilegeCreateInput = {
   name: string
   module: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutPrivilegesInput
@@ -259,6 +272,7 @@ export type UserPrivilegeUncheckedCreateInput = {
   name: string
   module: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutPrivilegesInput
@@ -270,6 +284,7 @@ export type UserPrivilegeUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutPrivilegesNestedInput
@@ -281,6 +296,7 @@ export type UserPrivilegeUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutPrivilegesNestedInput
@@ -292,6 +308,7 @@ export type UserPrivilegeCreateManyInput = {
   name: string
   module: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -301,6 +318,7 @@ export type UserPrivilegeUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -310,6 +328,7 @@ export type UserPrivilegeUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -329,6 +348,7 @@ export type UserPrivilegeCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   module?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -338,6 +358,7 @@ export type UserPrivilegeMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   module?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -347,6 +368,7 @@ export type UserPrivilegeMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   module?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -432,6 +454,7 @@ export type UserPrivilegeCreateWithoutUsersInput = {
   name: string
   module: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   roles?: Prisma.UserRoleCreateNestedManyWithoutPrivilegesInput
@@ -442,6 +465,7 @@ export type UserPrivilegeUncheckedCreateWithoutUsersInput = {
   name: string
   module: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   roles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutPrivilegesInput
@@ -476,6 +500,7 @@ export type UserPrivilegeScalarWhereInput = {
   name?: Prisma.StringFilter<"UserPrivilege"> | string
   module?: Prisma.StringFilter<"UserPrivilege"> | string
   description?: Prisma.StringNullableFilter<"UserPrivilege"> | string | null
+  isDeleted?: Prisma.BoolFilter<"UserPrivilege"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserPrivilege"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserPrivilege"> | Date | string
 }
@@ -485,6 +510,7 @@ export type UserPrivilegeCreateWithoutRolesInput = {
   name: string
   module: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserCreateNestedManyWithoutPrivilegesInput
@@ -495,6 +521,7 @@ export type UserPrivilegeUncheckedCreateWithoutRolesInput = {
   name: string
   module: string
   description?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UserUncheckedCreateNestedManyWithoutPrivilegesInput
@@ -526,6 +553,7 @@ export type UserPrivilegeUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUpdateManyWithoutPrivilegesNestedInput
@@ -536,6 +564,7 @@ export type UserPrivilegeUncheckedUpdateWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   roles?: Prisma.UserRoleUncheckedUpdateManyWithoutPrivilegesNestedInput
@@ -546,6 +575,7 @@ export type UserPrivilegeUncheckedUpdateManyWithoutUsersInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -555,6 +585,7 @@ export type UserPrivilegeUpdateWithoutRolesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUpdateManyWithoutPrivilegesNestedInput
@@ -565,6 +596,7 @@ export type UserPrivilegeUncheckedUpdateWithoutRolesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UserUncheckedUpdateManyWithoutPrivilegesNestedInput
@@ -575,6 +607,7 @@ export type UserPrivilegeUncheckedUpdateManyWithoutRolesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   module?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -624,6 +657,7 @@ export type UserPrivilegeSelect<ExtArgs extends runtime.Types.Extensions.Interna
   name?: boolean
   module?: boolean
   description?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   roles?: boolean | Prisma.UserPrivilege$rolesArgs<ExtArgs>
@@ -636,6 +670,7 @@ export type UserPrivilegeSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   name?: boolean
   module?: boolean
   description?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["userPrivilege"]>
@@ -645,6 +680,7 @@ export type UserPrivilegeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   name?: boolean
   module?: boolean
   description?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["userPrivilege"]>
@@ -654,11 +690,12 @@ export type UserPrivilegeSelectScalar = {
   name?: boolean
   module?: boolean
   description?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserPrivilegeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "module" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["userPrivilege"]>
+export type UserPrivilegeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "module" | "description" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["userPrivilege"]>
 export type UserPrivilegeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   roles?: boolean | Prisma.UserPrivilege$rolesArgs<ExtArgs>
   users?: boolean | Prisma.UserPrivilege$usersArgs<ExtArgs>
@@ -678,6 +715,7 @@ export type $UserPrivilegePayload<ExtArgs extends runtime.Types.Extensions.Inter
     name: string
     module: string
     description: string | null
+    isDeleted: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["userPrivilege"]>
@@ -1109,6 +1147,7 @@ export interface UserPrivilegeFieldRefs {
   readonly name: Prisma.FieldRef<"UserPrivilege", 'String'>
   readonly module: Prisma.FieldRef<"UserPrivilege", 'String'>
   readonly description: Prisma.FieldRef<"UserPrivilege", 'String'>
+  readonly isDeleted: Prisma.FieldRef<"UserPrivilege", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"UserPrivilege", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"UserPrivilege", 'DateTime'>
 }

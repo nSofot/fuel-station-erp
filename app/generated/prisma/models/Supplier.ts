@@ -34,6 +34,7 @@ export type SupplierMinAggregateOutputType = {
   address: string | null
   isPrimary: boolean | null
   isActive: boolean | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +49,7 @@ export type SupplierMaxAggregateOutputType = {
   address: string | null
   isPrimary: boolean | null
   isActive: boolean | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +64,7 @@ export type SupplierCountAggregateOutputType = {
   address: number
   isPrimary: number
   isActive: number
+  isDeleted: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,6 +81,7 @@ export type SupplierMinAggregateInputType = {
   address?: true
   isPrimary?: true
   isActive?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +96,7 @@ export type SupplierMaxAggregateInputType = {
   address?: true
   isPrimary?: true
   isActive?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +111,7 @@ export type SupplierCountAggregateInputType = {
   address?: true
   isPrimary?: true
   isActive?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -193,6 +199,7 @@ export type SupplierGroupByOutputType = {
   address: string | null
   isPrimary: boolean
   isActive: boolean
+  isDeleted: boolean
   createdAt: Date
   updatedAt: Date
   _count: SupplierCountAggregateOutputType | null
@@ -228,6 +235,7 @@ export type SupplierWhereInput = {
   address?: Prisma.StringNullableFilter<"Supplier"> | string | null
   isPrimary?: Prisma.BoolFilter<"Supplier"> | boolean
   isActive?: Prisma.BoolFilter<"Supplier"> | boolean
+  isDeleted?: Prisma.BoolFilter<"Supplier"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
@@ -245,6 +253,7 @@ export type SupplierOrderByWithRelationInput = {
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   purchaseOrders?: Prisma.PurchaseOrderOrderByRelationAggregateInput
@@ -265,6 +274,7 @@ export type SupplierWhereUniqueInput = Prisma.AtLeast<{
   address?: Prisma.StringNullableFilter<"Supplier"> | string | null
   isPrimary?: Prisma.BoolFilter<"Supplier"> | boolean
   isActive?: Prisma.BoolFilter<"Supplier"> | boolean
+  isDeleted?: Prisma.BoolFilter<"Supplier"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Supplier"> | Date | string
   purchaseOrders?: Prisma.PurchaseOrderListRelationFilter
@@ -282,6 +292,7 @@ export type SupplierOrderByWithAggregationInput = {
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.SupplierCountOrderByAggregateInput
@@ -302,6 +313,7 @@ export type SupplierScalarWhereWithAggregatesInput = {
   address?: Prisma.StringNullableWithAggregatesFilter<"Supplier"> | string | null
   isPrimary?: Prisma.BoolWithAggregatesFilter<"Supplier"> | boolean
   isActive?: Prisma.BoolWithAggregatesFilter<"Supplier"> | boolean
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"Supplier"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Supplier"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Supplier"> | Date | string
 }
@@ -316,6 +328,7 @@ export type SupplierCreateInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
@@ -333,6 +346,7 @@ export type SupplierUncheckedCreateInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
@@ -350,6 +364,7 @@ export type SupplierUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
@@ -367,6 +382,7 @@ export type SupplierUncheckedUpdateInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
@@ -384,6 +400,7 @@ export type SupplierCreateManyInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -398,6 +415,7 @@ export type SupplierUpdateManyMutationInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -412,6 +430,7 @@ export type SupplierUncheckedUpdateManyInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -426,6 +445,7 @@ export type SupplierCountOrderByAggregateInput = {
   address?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -440,6 +460,7 @@ export type SupplierMaxOrderByAggregateInput = {
   address?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -454,6 +475,7 @@ export type SupplierMinOrderByAggregateInput = {
   address?: Prisma.SortOrder
   isPrimary?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -515,6 +537,7 @@ export type SupplierCreateWithoutPurchaseOrdersInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deliveries?: Prisma.FuelDeliveryCreateNestedManyWithoutSupplierInput
@@ -531,6 +554,7 @@ export type SupplierUncheckedCreateWithoutPurchaseOrdersInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   deliveries?: Prisma.FuelDeliveryUncheckedCreateNestedManyWithoutSupplierInput
@@ -563,6 +587,7 @@ export type SupplierUpdateWithoutPurchaseOrdersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deliveries?: Prisma.FuelDeliveryUpdateManyWithoutSupplierNestedInput
@@ -579,6 +604,7 @@ export type SupplierUncheckedUpdateWithoutPurchaseOrdersInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deliveries?: Prisma.FuelDeliveryUncheckedUpdateManyWithoutSupplierNestedInput
@@ -595,6 +621,7 @@ export type SupplierCreateWithoutDeliveriesInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
@@ -611,6 +638,7 @@ export type SupplierUncheckedCreateWithoutDeliveriesInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
@@ -643,6 +671,7 @@ export type SupplierUpdateWithoutDeliveriesInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
@@ -659,6 +688,7 @@ export type SupplierUncheckedUpdateWithoutDeliveriesInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
@@ -675,6 +705,7 @@ export type SupplierCreateWithoutPaymentsInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrders?: Prisma.PurchaseOrderCreateNestedManyWithoutSupplierInput
@@ -691,6 +722,7 @@ export type SupplierUncheckedCreateWithoutPaymentsInput = {
   address?: string | null
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   purchaseOrders?: Prisma.PurchaseOrderUncheckedCreateNestedManyWithoutSupplierInput
@@ -723,6 +755,7 @@ export type SupplierUpdateWithoutPaymentsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrders?: Prisma.PurchaseOrderUpdateManyWithoutSupplierNestedInput
@@ -739,6 +772,7 @@ export type SupplierUncheckedUpdateWithoutPaymentsInput = {
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isPrimary?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   purchaseOrders?: Prisma.PurchaseOrderUncheckedUpdateManyWithoutSupplierNestedInput
@@ -804,6 +838,7 @@ export type SupplierSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   address?: boolean
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   purchaseOrders?: boolean | Prisma.Supplier$purchaseOrdersArgs<ExtArgs>
@@ -822,6 +857,7 @@ export type SupplierSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   address?: boolean
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["supplier"]>
@@ -836,6 +872,7 @@ export type SupplierSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   address?: boolean
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["supplier"]>
@@ -850,11 +887,12 @@ export type SupplierSelectScalar = {
   address?: boolean
   isPrimary?: boolean
   isActive?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type SupplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "supplierCode" | "name" | "contactPerson" | "phone" | "email" | "address" | "isPrimary" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["supplier"]>
+export type SupplierOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "supplierCode" | "name" | "contactPerson" | "phone" | "email" | "address" | "isPrimary" | "isActive" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["supplier"]>
 export type SupplierInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   purchaseOrders?: boolean | Prisma.Supplier$purchaseOrdersArgs<ExtArgs>
   deliveries?: boolean | Prisma.Supplier$deliveriesArgs<ExtArgs>
@@ -881,6 +919,7 @@ export type $SupplierPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     address: string | null
     isPrimary: boolean
     isActive: boolean
+    isDeleted: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["supplier"]>
@@ -1318,6 +1357,7 @@ export interface SupplierFieldRefs {
   readonly address: Prisma.FieldRef<"Supplier", 'String'>
   readonly isPrimary: Prisma.FieldRef<"Supplier", 'Boolean'>
   readonly isActive: Prisma.FieldRef<"Supplier", 'Boolean'>
+  readonly isDeleted: Prisma.FieldRef<"Supplier", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Supplier", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Supplier", 'DateTime'>
 }

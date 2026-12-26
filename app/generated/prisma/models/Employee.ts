@@ -52,6 +52,7 @@ export type EmployeeMinAggregateOutputType = {
   bankBranch: string | null
   bankAccount: string | null
   userId: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -74,6 +75,7 @@ export type EmployeeMaxAggregateOutputType = {
   bankBranch: string | null
   bankAccount: string | null
   userId: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -96,6 +98,7 @@ export type EmployeeCountAggregateOutputType = {
   bankBranch: number
   bankAccount: number
   userId: number
+  isDeleted: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -128,6 +131,7 @@ export type EmployeeMinAggregateInputType = {
   bankBranch?: true
   bankAccount?: true
   userId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -150,6 +154,7 @@ export type EmployeeMaxAggregateInputType = {
   bankBranch?: true
   bankAccount?: true
   userId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -172,6 +177,7 @@ export type EmployeeCountAggregateInputType = {
   bankBranch?: true
   bankAccount?: true
   userId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -281,6 +287,7 @@ export type EmployeeGroupByOutputType = {
   bankBranch: string | null
   bankAccount: string | null
   userId: string | null
+  isDeleted: boolean
   createdAt: Date
   updatedAt: Date
   _count: EmployeeCountAggregateOutputType | null
@@ -326,6 +333,7 @@ export type EmployeeWhereInput = {
   bankBranch?: Prisma.StringNullableFilter<"Employee"> | string | null
   bankAccount?: Prisma.StringNullableFilter<"Employee"> | string | null
   userId?: Prisma.StringNullableFilter<"Employee"> | string | null
+  isDeleted?: Prisma.BoolFilter<"Employee"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -354,6 +362,7 @@ export type EmployeeOrderByWithRelationInput = {
   bankBranch?: Prisma.SortOrderInput | Prisma.SortOrder
   bankAccount?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -385,6 +394,7 @@ export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
   bankName?: Prisma.StringNullableFilter<"Employee"> | string | null
   bankBranch?: Prisma.StringNullableFilter<"Employee"> | string | null
   bankAccount?: Prisma.StringNullableFilter<"Employee"> | string | null
+  isDeleted?: Prisma.BoolFilter<"Employee"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -413,6 +423,7 @@ export type EmployeeOrderByWithAggregationInput = {
   bankBranch?: Prisma.SortOrderInput | Prisma.SortOrder
   bankAccount?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.EmployeeCountOrderByAggregateInput
@@ -443,6 +454,7 @@ export type EmployeeScalarWhereWithAggregatesInput = {
   bankBranch?: Prisma.StringNullableWithAggregatesFilter<"Employee"> | string | null
   bankAccount?: Prisma.StringNullableWithAggregatesFilter<"Employee"> | string | null
   userId?: Prisma.StringNullableWithAggregatesFilter<"Employee"> | string | null
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"Employee"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Employee"> | Date | string
 }
@@ -464,6 +476,7 @@ export type EmployeeCreateInput = {
   bankName?: string | null
   bankBranch?: string | null
   bankAccount?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
@@ -492,6 +505,7 @@ export type EmployeeUncheckedCreateInput = {
   bankBranch?: string | null
   bankAccount?: string | null
   userId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
@@ -518,6 +532,7 @@ export type EmployeeUpdateInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
@@ -546,6 +561,7 @@ export type EmployeeUncheckedUpdateInput = {
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -573,6 +589,7 @@ export type EmployeeCreateManyInput = {
   bankBranch?: string | null
   bankAccount?: string | null
   userId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -594,6 +611,7 @@ export type EmployeeUpdateManyMutationInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -616,6 +634,7 @@ export type EmployeeUncheckedUpdateManyInput = {
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -643,6 +662,7 @@ export type EmployeeCountOrderByAggregateInput = {
   bankBranch?: Prisma.SortOrder
   bankAccount?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -669,6 +689,7 @@ export type EmployeeMaxOrderByAggregateInput = {
   bankBranch?: Prisma.SortOrder
   bankAccount?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -691,6 +712,7 @@ export type EmployeeMinOrderByAggregateInput = {
   bankBranch?: Prisma.SortOrder
   bankAccount?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -837,6 +859,7 @@ export type EmployeeCreateWithoutUserInput = {
   bankName?: string | null
   bankBranch?: string | null
   bankAccount?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   shiftAssignments?: Prisma.ShiftAssignmentCreateNestedManyWithoutEmployeeInput
@@ -863,6 +886,7 @@ export type EmployeeUncheckedCreateWithoutUserInput = {
   bankName?: string | null
   bankBranch?: string | null
   bankAccount?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
@@ -905,6 +929,7 @@ export type EmployeeUpdateWithoutUserInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUpdateManyWithoutEmployeeNestedInput
@@ -931,6 +956,7 @@ export type EmployeeUncheckedUpdateWithoutUserInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -957,6 +983,7 @@ export type EmployeeCreateWithoutPumpMaintenancesInput = {
   bankName?: string | null
   bankBranch?: string | null
   bankAccount?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
@@ -984,6 +1011,7 @@ export type EmployeeUncheckedCreateWithoutPumpMaintenancesInput = {
   bankBranch?: string | null
   bankAccount?: string | null
   userId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
@@ -1025,6 +1053,7 @@ export type EmployeeUpdateWithoutPumpMaintenancesInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
@@ -1052,6 +1081,7 @@ export type EmployeeUncheckedUpdateWithoutPumpMaintenancesInput = {
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -1077,6 +1107,7 @@ export type EmployeeCreateWithoutShiftAssignmentsInput = {
   bankName?: string | null
   bankBranch?: string | null
   bankAccount?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
@@ -1104,6 +1135,7 @@ export type EmployeeUncheckedCreateWithoutShiftAssignmentsInput = {
   bankBranch?: string | null
   bankAccount?: string | null
   userId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   payrollItems?: Prisma.PayrollItemUncheckedCreateNestedManyWithoutEmployeeInput
@@ -1145,6 +1177,7 @@ export type EmployeeUpdateWithoutShiftAssignmentsInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
@@ -1172,6 +1205,7 @@ export type EmployeeUncheckedUpdateWithoutShiftAssignmentsInput = {
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payrollItems?: Prisma.PayrollItemUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -1197,6 +1231,7 @@ export type EmployeeCreateWithoutPayrollItemsInput = {
   bankName?: string | null
   bankBranch?: string | null
   bankAccount?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
@@ -1224,6 +1259,7 @@ export type EmployeeUncheckedCreateWithoutPayrollItemsInput = {
   bankBranch?: string | null
   bankAccount?: string | null
   userId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
@@ -1265,6 +1301,7 @@ export type EmployeeUpdateWithoutPayrollItemsInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
@@ -1292,6 +1329,7 @@ export type EmployeeUncheckedUpdateWithoutPayrollItemsInput = {
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -1317,6 +1355,7 @@ export type EmployeeCreateWithoutSalaryAdvancesInput = {
   bankName?: string | null
   bankBranch?: string | null
   bankAccount?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
@@ -1344,6 +1383,7 @@ export type EmployeeUncheckedCreateWithoutSalaryAdvancesInput = {
   bankBranch?: string | null
   bankAccount?: string | null
   userId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
@@ -1385,6 +1425,7 @@ export type EmployeeUpdateWithoutSalaryAdvancesInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
@@ -1412,6 +1453,7 @@ export type EmployeeUncheckedUpdateWithoutSalaryAdvancesInput = {
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -1437,6 +1479,7 @@ export type EmployeeCreateWithoutSalaryPaymentsInput = {
   bankName?: string | null
   bankBranch?: string | null
   bankAccount?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
@@ -1464,6 +1507,7 @@ export type EmployeeUncheckedCreateWithoutSalaryPaymentsInput = {
   bankBranch?: string | null
   bankAccount?: string | null
   userId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedCreateNestedManyWithoutEmployeeInput
@@ -1505,6 +1549,7 @@ export type EmployeeUpdateWithoutSalaryPaymentsInput = {
   bankName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
@@ -1532,6 +1577,7 @@ export type EmployeeUncheckedUpdateWithoutSalaryPaymentsInput = {
   bankBranch?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bankAccount?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   shiftAssignments?: Prisma.ShiftAssignmentUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -1625,6 +1671,7 @@ export type EmployeeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   bankBranch?: boolean
   bankAccount?: boolean
   userId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Employee$userArgs<ExtArgs>
@@ -1654,6 +1701,7 @@ export type EmployeeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   bankBranch?: boolean
   bankAccount?: boolean
   userId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Employee$userArgs<ExtArgs>
@@ -1677,6 +1725,7 @@ export type EmployeeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   bankBranch?: boolean
   bankAccount?: boolean
   userId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.Employee$userArgs<ExtArgs>
@@ -1700,11 +1749,12 @@ export type EmployeeSelectScalar = {
   bankBranch?: boolean
   bankAccount?: boolean
   userId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type EmployeeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeNumber" | "fullName" | "nicNumber" | "phone" | "address" | "email" | "jobPosition" | "joiningDate" | "status" | "emergencyContactName" | "emergencyContactPhone" | "basicSalary" | "bankName" | "bankBranch" | "bankAccount" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["employee"]>
+export type EmployeeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeNumber" | "fullName" | "nicNumber" | "phone" | "address" | "email" | "jobPosition" | "joiningDate" | "status" | "emergencyContactName" | "emergencyContactPhone" | "basicSalary" | "bankName" | "bankBranch" | "bankAccount" | "userId" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["employee"]>
 export type EmployeeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.Employee$userArgs<ExtArgs>
   shiftAssignments?: boolean | Prisma.Employee$shiftAssignmentsArgs<ExtArgs>
@@ -1749,6 +1799,7 @@ export type $EmployeePayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     bankBranch: string | null
     bankAccount: string | null
     userId: string | null
+    isDeleted: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["employee"]>
@@ -2197,6 +2248,7 @@ export interface EmployeeFieldRefs {
   readonly bankBranch: Prisma.FieldRef<"Employee", 'String'>
   readonly bankAccount: Prisma.FieldRef<"Employee", 'String'>
   readonly userId: Prisma.FieldRef<"Employee", 'String'>
+  readonly isDeleted: Prisma.FieldRef<"Employee", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Employee", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Employee", 'DateTime'>
 }

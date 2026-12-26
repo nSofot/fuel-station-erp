@@ -36,11 +36,18 @@ export async function isPrivileged(request : NextRequest , privilege : string) :
         return false
     }
 
-    if(user.privileges.includes("*")){
+    const privileges = Array.isArray(user.privileges)
+        ? user.privileges
+        : [];
+
+    if (
+        privileges.includes("*") ||
+        privileges.includes("superadmin:access")
+    ) {
         return true
     }
 
-    if(user.privileges.includes(privilege)){
+    if(privileges.includes(privilege)){
         return true
     }else{
         return false

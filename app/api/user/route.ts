@@ -1,20 +1,30 @@
 import z from "zod";
 import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
-import { UserRegistrationRequestSchema } from "@/types/dto/UserRegistrationRequest";
-import { UserSelfUpdateRequestSchema } from "@/types/dto/UserSelfUpdateRequest";
-import { UserUpdateByAdminRequestSchema } from "@/types/dto/UserUpdateByAdminRequest";
+import { UserRegistrationRequestSchema } from "@/types/dto/userRegistrationRequest";
+import { UserSelfUpdateRequestSchema } from "@/types/dto/userSelfUpdateRequest";
+import { UserUpdateByAdminRequestSchema } from "@/types/dto/userUpdateByAdminRequest";
 import { getUser, isPrivileged } from "@/utils/authentication";
 import getPaginationInfo from "@/utils/pageInfoRetrieval";
 import { NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@/app/generated/prisma/client";
 
+
 // GET request to fetch users with paginationnpm fund
 
-
 export async function GET(request: NextRequest) {
-console.log("GET Users Request:", request);
+
   try {
+    // 1. Authentication
+    const requestedUser = await getUser(request);
+
+    if (!requestedUser) {
+      return NextResponse.json(
+        { message: "You are not logged in" },
+        { status: 401 },
+      );
+    }
+        
     // 1. Check privilege using the name defined by the permission seed.
     const havePrivilege = await isPrivileged(request, "users:view");
     if (!havePrivilege) {
@@ -98,7 +108,7 @@ console.log("GET Users Request:", request);
       },
     );
   } catch (error) {
-    console.error("GET Users Error:", error);
+    // console.error("GET Users Error:", error);
 
     return NextResponse.json(
       {
@@ -116,6 +126,15 @@ console.log("GET Users Request:", request);
 export async function POST(request: NextRequest) {
   try {
     // 1. Check authentication and authorization
+    const requestedUser = await getUser(request);
+
+    if (!requestedUser) {
+      return NextResponse.json(
+        { message: "You are not logged in" },
+        { status: 401 },
+      );
+    }
+
     const canCreateUser =
       (await isPrivileged(request, "users:add")) ||
       (await isPrivileged(request, "superadmin:access"));
@@ -376,7 +395,7 @@ export async function POST(request: NextRequest) {
     }
 
     // 15. Handle unexpected errors
-    console.error("User creation error:", error);
+    // console.error("User creation error:", error);
 
     return NextResponse.json(
       {
@@ -392,6 +411,7 @@ export async function POST(request: NextRequest) {
 
 export async function PUT(request: NextRequest) {
   try {
+
     // 1. Get target user ID
     const id = request.nextUrl.searchParams.get("id");
 
@@ -750,7 +770,7 @@ export async function PUT(request: NextRequest) {
     }
 
     // 21. Unexpected errors
-    console.error("User update error:", error);
+    // console.error("User update error:", error);
 
     return NextResponse.json(
       { message: "Internal server error." },
@@ -761,6 +781,7 @@ export async function PUT(request: NextRequest) {
 
 
 // DELETE user
+
 export async function DELETE(request: NextRequest) {
   try {
     // 1. Check authentication
