@@ -12,51 +12,78 @@ export const UserUpdateByAdminRequestSchema = z
     updatedAt: z.never().optional(),
 
     // Personal information
-    name: z.string()
+    name: z
+      .string()
       .trim()
       .min(3, "Name must contain at least 3 characters.")
       .max(100, "Name cannot exceed 100 characters.")
       .optional(),
 
-    username: z.string()
+    username: z
+      .string()
       .trim()
       .min(3, "Username must contain at least 3 characters.")
       .max(30, "Username cannot exceed 30 characters.")
       .optional(),
 
-    email: z.email("Please provide a valid email address.")
-      .trim()
-      .toLowerCase()
+    email: z
+      .union([
+        z.email("Please provide a valid email address."),
+        z.literal(""),
+        z.null(),
+      ])
       .optional()
-      .or(z.literal("")),
+      .transform((value) =>
+        value === "" ? null : value?.toLowerCase()
+      ),
 
-    phone: z.string()
-      .trim()
-      .regex(
-        /^(\+94|0)?7[0-9]{8}$/,
-        "Please provide a valid Sri Lankan mobile number."
-      )
+    phone: z
+      .union([
+        z
+          .string()
+          .trim()
+          .regex(
+            /^(\+94|0)?7[0-9]{8}$/,
+            "Please provide a valid Sri Lankan mobile number."
+          ),
+        z.literal(""),
+        z.null(),
+      ])
       .optional()
-      .or(z.literal("")),
+      .transform((value) =>
+        value === "" ? null : value
+      ),
 
-    profileImage: z.url("Please provide a valid profile image URL.")
-      .max(2048, "Profile image URL is too long.")
+    profileImage: z
+      .union([
+        z.url("Please provide a valid profile image URL."),
+        z.literal(""),
+        z.null(),
+      ])
       .optional()
-      .or(z.literal("")),
+      .transform((value) =>
+        value === "" ? null : value
+      ),
 
     // Administrative fields
-    status: z.enum(["ACTIVE", "INACTIVE", "SUSPENDED"]).optional(),
+    status: z
+      .enum(["ACTIVE", "INACTIVE", "SUSPENDED"])
+      .optional(),
 
-    // Arrays of database IDs (UUIDs)
-    roles: z.array(z.uuid("Invalid role ID.")).optional(),
+    // Database relationships
+    roles: z
+      .array(z.uuid("Invalid role ID."))
+      .optional(),
 
-    privileges: z.array(z.uuid("Invalid privilege ID.")).optional(),
+    privileges: z
+      .array(z.uuid("Invalid privilege ID."))
+      .optional(),
   })
   .strict()
   .refine(
     (data) =>
-      Object.keys(data).some(
-        (key) => data[key as keyof typeof data] !== undefined
+      Object.values(data).some(
+        (value) => value !== undefined
       ),
     {
       message: "At least one field must be provided for updating.",

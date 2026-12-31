@@ -219,7 +219,7 @@ export async function GET(request: NextRequest) {
     );
 
   } catch (error) {
-    console.error("GET Supplier Error:", error);
+    // console.error("GET Supplier Error:", error);
 
     return NextResponse.json(
       { message: "Failed to retrieve suppliers." },

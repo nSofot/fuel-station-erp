@@ -250,7 +250,6 @@ model UserPrivilege {
 }
 
 
-
 model AuditLog {
   id          String   @id @default(uuid())
   userId      String?
