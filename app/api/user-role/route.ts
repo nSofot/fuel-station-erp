@@ -196,3 +196,284 @@ export async function GET(request: NextRequest) {
     );
   }
 }
+
+export async function PUT(request: NextRequest) {
+  try {
+    // ------------------------------------------
+    // AUTHENTICATION
+    // ------------------------------------------
+
+    const requestedUser = await getUser(request);
+
+    if (!requestedUser) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "You are not logged in.",
+        },
+        { status: 401 }
+      );
+    }
+
+    // ------------------------------------------
+    // AUTHORIZATION
+    // ------------------------------------------
+
+    const isSuperAdmin = await isPrivileged(
+      request,
+      "superadmin:access"
+    );
+
+    const isAdmin = await isPrivileged(
+      request,
+      "users:edit"
+    );
+
+    if (!isSuperAdmin && !isAdmin) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "You do not have permission to manage role privileges.",
+        },
+        { status: 403 }
+      );
+    }
+
+    // ------------------------------------------
+    // GET ROLE ID
+    // ------------------------------------------
+
+    const roleId = request.nextUrl.searchParams.get("id");
+
+    if (!roleId) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Role ID is required.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // ------------------------------------------
+    // VALIDATE REQUEST BODY
+    // ------------------------------------------
+
+    const body = await request.json();
+
+    const { privileges } = body;
+
+    if (!Array.isArray(privileges)) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Privileges must be an array of privilege IDs.",
+        },
+        { status: 400 }
+      );
+    }
+
+    if (
+      !privileges.every(
+        (id) =>
+          typeof id === "string" &&
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(
+            id
+          )
+      )
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "One or more privilege IDs are invalid.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // Remove duplicate IDs.
+    const privilegeIds = [...new Set(privileges)];
+
+    // ------------------------------------------
+    // FIND ROLE
+    // ------------------------------------------
+
+    const existingRole = await prisma.userRole.findFirst({
+      where: {
+        id: roleId,
+        isDeleted: false,
+      },
+      select: {
+        id: true,
+        name: true,
+      },
+    });
+
+    if (!existingRole) {
+      return NextResponse.json(
+        {
+          success: false,
+          message: "Role not found.",
+        },
+        { status: 404 }
+      );
+    }
+
+    // ------------------------------------------
+    // SUPER ADMIN PROTECTION
+    // ------------------------------------------
+
+    if (
+      existingRole.name.toUpperCase() === "SUPER ADMIN" &&
+      !isSuperAdmin
+    ) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "Only a Super Admin can modify the Super Admin role.",
+        },
+        { status: 403 }
+      );
+    }
+
+    // Ordinary administrators cannot assign
+    // superadmin:access to other roles.
+    if (!isSuperAdmin && privilegeIds.length > 0) {
+      const superAdminPrivilege =
+        await prisma.userPrivilege.findFirst({
+          where: {
+            name: "superadmin:access",
+            isDeleted: false,
+          },
+          select: {
+            id: true,
+          },
+        });
+
+      if (
+        superAdminPrivilege &&
+        privilegeIds.includes(superAdminPrivilege.id)
+      ) {
+        return NextResponse.json(
+          {
+            success: false,
+            message:
+              "Only a Super Admin can assign superadmin:access.",
+          },
+          { status: 403 }
+        );
+      }
+    }
+
+    // ------------------------------------------
+    // VALIDATE PRIVILEGE IDS
+    // ------------------------------------------
+
+    const activePrivileges =
+      await prisma.userPrivilege.findMany({
+        where: {
+          id: {
+            in: privilegeIds,
+          },
+          isDeleted: false,
+        },
+        select: {
+          id: true,
+          name: true,
+          module: true,
+        },
+      });
+
+    if (activePrivileges.length !== privilegeIds.length) {
+      return NextResponse.json(
+        {
+          success: false,
+          message:
+            "One or more privileges do not exist or have been deleted.",
+        },
+        { status: 400 }
+      );
+    }
+
+    // ------------------------------------------
+    // UPDATE ROLE PRIVILEGES
+    // ------------------------------------------
+
+    const updatedRole = await prisma.userRole.update({
+      where: {
+        id: roleId,
+      },
+      data: {
+        privileges: {
+          set: privilegeIds.map((id) => ({
+            id,
+          })),
+        },
+      },
+      include: {
+        privileges: {
+          where: {
+            isDeleted: false,
+          },
+          select: {
+            id: true,
+            name: true,
+            module: true,
+            description: true,
+          },
+          orderBy: [
+            {
+              module: "asc",
+            },
+            {
+              name: "asc",
+            },
+          ],
+        },
+        _count: {
+          select: {
+            users: true,
+          },
+        },
+      },
+    });
+
+    // ------------------------------------------
+    // SUCCESS RESPONSE
+    // ------------------------------------------
+
+    return NextResponse.json(
+      {
+        success: true,
+        message:
+          "Role privileges updated successfully.",
+        data: {
+          id: updatedRole.id,
+          name: updatedRole.name,
+          description: updatedRole.description,
+          privileges: updatedRole.privileges,
+          privilegeCount:
+            updatedRole.privileges.length,
+          userCount: updatedRole._count.users,
+        },
+      },
+      { status: 200 }
+    );
+  } catch (error) {
+    console.error(
+      "UPDATE ROLE PRIVILEGES ERROR:",
+      error
+    );
+
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Failed to update role privileges.",
+      },
+      { status: 500 }
+    );
+  }
+}
